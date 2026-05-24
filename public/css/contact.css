@@ -1,0 +1,209 @@
+/* ==========================================================================
+       BRAND CORE EXTENSIONS & OVERRIDES
+       ========================================================================== */
+    :root {
+      --brand-blue: #941c3c;
+      --brand-accent: #ffc107;
+      --text-muted: #6c757d;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    /* Contact Header Styling mirroring the project dashboard layout */
+    .contact-header {
+      padding: 160px 0 80px;
+      background: #941c3c;
+      text-align: center;
+      position: relative;
+    }
+    
+    .accent-bar {
+      width: 50px;
+      height: 3px;
+      background-color: var(--brand-blue);
+      margin: 15px auto 0;
+      border-radius: 2px;
+    }
+
+    /* Info & Form Card Architectural Refinements */
+    .info-card, .form-card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      padding: 40px;
+      height: 100%;
+      border: 1px solid rgba(0, 0, 0, 0.02);
+    }
+
+    .info-card {
+      border-top: 4px solid var(--brand-blue);
+    }
+
+    /* Contact Details Grid System */
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 30px;
+    }
+
+    .info-icon-box {
+      width: 46px;
+      height: 46px;
+      background-color: var(--brand-blue);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-right: 18px;
+      flex-shrink: 0;
+    }
+
+    .info-content h5 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--brand-blue);
+      margin-bottom: 4px;
+    }
+
+    .info-content p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+
+    .working-hours-list {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .working-hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed rgba(0,0,0,0.08);
+    }
+    
+    .working-hours-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    /* Social Integration System */
+    .contact-socials {
+      display: flex;
+      gap: 20px;
+      margin-top: 35px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      justify-content: center;
+    }
+
+    .contact-socials a {
+      color: var(--brand-blue);
+      font-size: 1.3rem;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .contact-socials a:hover {
+      color: var(--brand-accent);
+      transform: translateY(-3px);
+    }
+
+    /* Premium Modern Input Fields */
+    .form-group-custom {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .form-control-custom {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 8px;
+      background-color: #fff;
+      font-size: 0.95rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-control-custom:focus {
+      outline: none;
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 4px rgba(13, 59, 102, 0.08);
+    }
+
+    .form-label-custom {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-uppercase: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--brand-blue);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .btn-submit-custom {
+      background-color: var(--brand-blue);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 30px;
+      transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      width: 100%;
+    }
+
+    .btn-submit-custom:hover {
+      background-color: #082542;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(13, 59, 102, 0.2);
+      color: #fff;
+    }
+
+    /* High-Fidelity Map Component Wrapper */
+    .map-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      height: 450px;
+      border: 1px solid rgba(0, 0, 0, 0.02);
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       HARDWARE-ACCELERATED TRANSITION ENGINE REVEALS
+       ========================================================================== */
+    .reveal-fade-up,
+    .reveal-slide-left,
+    .reveal-slide-right {
+      will-change: transform, opacity;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(0.215, 0.610, 0.355, 1.000),
+                  transform 1.2s cubic-bezier(0.215, 0.610, 0.355, 1.000);
+    }
+
+    .reveal-fade-up { transform: translateY(40px); }
+    .reveal-fade-up.active { opacity: 1; transform: translateY(0); }
+
+    .reveal-slide-left { transform: translateX(-40px); }
+    .reveal-slide-left.active { opacity: 1; transform: translateX(0); }
+
+    .reveal-slide-right { transform: translateX(40px); }
+    .reveal-slide-right.active { opacity: 1; transform: translateX(0); }

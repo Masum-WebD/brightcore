@@ -1,0 +1,708 @@
+/* --- COMPREHENSIVE STYLE SYSTEM --- */
+:root {
+    --bg-navy-deep: #020b14;
+    --bg-navy-medium: #041529;
+    --brand-accent: #941c3c;
+    --brand-accent-glow: #e62a5e;
+    --brand-cyan: #00e5ff;
+    --text-pure-white: #ffffff;
+    --text-muted-gray: #b0c4de;
+}
+
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-navy-deep);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #fff;
+}
+
+/* --- HERO WRAPPER STRUCTURAL DESIGN --- */
+.dynamic-hero {
+    min-height: 90vh;
+    background-color: var(--bg-navy-medium);
+    padding-top: 100px;
+    padding-bottom: 120px;
+}
+
+.z-2 { z-index: 2; }
+
+/* --- CINEMATIC STATIC BACKGROUNDS (LAG FIX) --- */
+.hero-bg-wrapper {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.hero-bg-graphic {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 80% 20%, #0a2239 0%, var(--bg-navy-deep) 70%);
+}
+
+/* static Grid Lines: অ্যানিমেশন বাদ দিয়ে ল্যাগ ফ্রি করার জন্য স্ট্যাটিক রাখা হয়েছে */
+.hero-moving-grid {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.7;
+    /* পার্সপেক্টিভ রোটেশন ও ভারী অ্যানিমেশন রিমুভ করা হয়েছে */
+}
+
+/* Atmospheric Floating Light Orbs (অ্যানিমেশন রিমুভড) */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.2;
+    mix-blend-mode: screen;
+}
+.orb-1 {
+    width: 400px; height: 400px;
+    background: var(--brand-accent-glow);
+    top: -10%; right: 10%;
+}
+.orb-2 {
+    width: 500px; height: 500px;
+    background: var(--brand-cyan);
+    bottom: -20%; left: -5%;
+}
+
+/* --- TYPOGRAPHY & GRADIENTS --- */
+.fw-black { font-weight: 900; }
+.max-w-550 { max-width: 550px; }
+.text-gray { color: var(--text-muted-gray); }
+.tracking-widest { letter-spacing: 2px; }
+
+/* টেক্সট গ্রেডিয়েন্ট স্ট্যাটিক রাখা হয়েছে, যা প্রসেসরের ওপর চাপ কমায় */
+.text-gradient {
+    background: linear-gradient(135deg, #fff 0%, #ff4d79 50%, var(--brand-accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- INTERACTIVE ACTION BUTTONS --- */
+.bg-glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* মাইক্রো পালস অ্যানিমেশনটি টেক্সট লেভেলের হওয়ায় রাখা হয়েছে, এটি ল্যাগ করে না */
+.pulse-icon {
+    font-size: 0.65rem;
+    animation: microPulse 1.5s infinite ease-in-out;
+}
+@keyframes microPulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.2); color: var(--brand-cyan); }
+}
+
+.btn-action-primary {
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #b8254d 100%);
+    color: var(--text-pure-white);
+    border: none;
+    box-shadow: 0 4px 15px rgba(148, 28, 60, 0.4);
+    transition: all 0.3s ease;
+}
+.btn-action-primary:hover {
+    transform: translateY(-3px);
+    color: var(--text-pure-white);
+    box-shadow: 0 8px 25px rgba(148, 28, 60, 0.6);
+    background: linear-gradient(135deg, #b8254d 0%, var(--brand-accent-glow) 100%);
+}
+
+.btn-action-secondary {
+    background: transparent;
+    color: var(--text-pure-white);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+}
+.btn-action-secondary:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--brand-cyan);
+    border-color: var(--brand-cyan);
+    transform: translateY(-3px);
+}
+
+/* --- COMPOSITE INTERACTIVE PHOTO FRAME --- */
+.hero-visual-container {
+    width: 100%;
+    padding: 20px;
+    position: relative;
+}
+
+/* পার্সপেক্টিভ এবং রোটেট এক্স/ওয়াই পুরোপুরি রিমুভড, যা ল্যাগিং-এর প্রধান কারণ ছিল */
+.main-visual-frame {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.hero-visual-container:hover .main-visual-frame {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.hero-img-zoom {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.hero-visual-container:hover .hero-img-zoom {
+    transform: scale(1.04);
+}
+
+.card-glass-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, rgba(4, 21, 41, 0.6) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* --- FLOATING DETACHED METRIC CARDS (STATIC PLACE) --- */
+.floating-card {
+    position: absolute;
+    background: rgba(4, 21, 41, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    width: 240px;
+    z-index: 10;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+    /* অনবরত ওপরে-নিচে ভাসার ভারী লুপ অ্যানিমেশনটি বাদ দেওয়া হয়েছে */
+}
+
+.card-top-left {
+    top: 12%;
+    left: -2%;
+}
+.card-bottom-right {
+    bottom: 14%;
+    right: -2%;
+}
+
+/* হোভার করলে কার্ডগুলো আলতো করে বাইরের দিকে পপ-আউট হবে */
+.hero-visual-container:hover .floating-card {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+.hero-visual-container:hover .card-top-left { transform: translate(-8px, -4px); }
+.hero-visual-container:hover .card-bottom-right { transform: translate(8px, 4px); }
+
+.floating-icon-box {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.bg-cyan-soft { background: rgba(0, 229, 255, 0.1); }
+.bg-accent-soft { background: rgba(148, 28, 60, 0.15); }
+.text-sm { font-size: 0.9rem; }
+.tiny-text { font-size: 0.75rem; }
+
+/* --- ENTRANCE LOAD ANIMATIONS (KEEP ONE-TIME ONLY) --- */
+/* পেজ লোড হওয়ার সময় একবারই কাজ করবে, তাই এটি কোনো ল্যাগ সৃষ্টি করে না */
+.reveal-fade {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: revealEffect 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+
+@keyframes revealEffect {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- BOTTOM DECORATIVE CURVE --- */
+.hero-curve-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg);
+    z-index: 3;
+}
+.hero-curve-bottom svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 45px;
+}
+.hero-curve-bottom .shape-fill {
+    fill: var(--bg-navy-deep);
+}
+
+/* --- RESPONSIVE ADAPTATIONS --- */
+@media (max-width: 991.98px) {
+    .dynamic-hero { text-align: center; padding-top: 60px; }
+    .main-visual-frame { max-width: 500px; margin: 0 auto; }
+    .hero-visual-container:hover .main-visual-frame { transform: scale(1.01); }
+    .card-top-left { left: 5%; top: 5%; }
+    .card-bottom-right { right: 5%; bottom: 5%; }
+}
+
+/* founder */
+/* --- EXECUTIVE FOUNDATION DESIGN SYSTEM --- */
+.fw-black { font-weight: 900; }
+.leading-relaxed { line-height: 1.75; font-size: 0.95rem; }
+
+/* Profile Photo Box Mechanics */
+.executive-frame {
+    transform: perspective(1000px) rotateY(4deg);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.executive-frame:hover {
+    transform: perspective(1000px) rotateY(0deg) scale(1.02);
+    box-shadow: 0 20px 40px rgba(4, 21, 41, 0.15) !important;
+}
+
+.executive-img {
+    object-fit: cover;
+    height: 480px;
+    transition: transform 0.6s ease;
+}
+.executive-frame:hover .executive-img {
+    transform: scale(1.03);
+}
+
+/* Luxury Gold Framing Background Layer hint */
+.gold-gradient-layer {
+    position: absolute;
+    top: 0; right: 0; width: 15px; height: 100%;
+    background: linear-gradient(to bottom, #d4af37, #aa7c11);
+    opacity: 0.3;
+}
+
+/* Floating White/Orange Accent Badge */
+.chairman-badge {
+    bottom: 25px;
+    left: 25px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    min-width: 240px;
+    border-left: 4px solid var(--brand-accent, #941c3c);
+    z-index: 5;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.executive-frame:hover .chairman-badge {
+    transform: translateY(-5px);
+    border-left-color: #ff5722; /* Changes to highlight shade on parent hover */
+}
+
+/* Underline Animation Effect */
+.interactive-header-line::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: var(--brand-navy, #041529);
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+}
+.executive-content-box:hover .interactive-header-line::after {
+    width: 120px;
+    background-color: var(--brand-accent, #941c3c);
+}
+
+/* Metrics Performance Blocks */
+.metric-item-block {
+    padding: 10px 0;
+    transition: transform 0.3s ease;
+}
+.counter-number {
+    transition: color 0.3s ease;
+}
+.metric-item-block:hover {
+    transform: translateY(-5px);
+}
+.metric-item-block:hover .counter-number {
+    color: var(--brand-accent, #941c3c);
+}
+
+/* Responsive Media Handling */
+@media (max-width: 991.98px) {
+    .executive-frame {
+        transform: none;
+        max-width: 450px;
+        margin: 0 auto;
+    }
+    .executive-frame:hover {
+        transform: scale(1.01);
+    }
+    .executive-img {
+        height: 400px;
+    }
+    .interactive-header-line::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .executive-content-box {
+        text-align: center;
+    }
+}
+
+
+/* journy */
+
+/* Base Structural Layout Controls */
+.brand-journey-section {
+    background-color: var(--bg-navy-deep);
+}
+
+.text-navy { color: var(--text-pure-white); }
+.text-accent { color: var(--brand-accent) !important; }
+.text-cyan { color: var(--brand-cyan) !important; }
+.text-muted-gray { color: var(--text-muted-gray); }
+.text-pure-white { color: var(--text-pure-white); }
+.max-w-600 { max-width: 600px; }
+.tracking-wider { letter-spacing: 1.5px; }
+.small-text { font-size: 0.85rem; }
+
+/* Interactive Header Accent Line */
+.draw-center-line::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 50px; height: 3px;
+    background-color: var(--brand-accent);
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+}
+.journey-header-block:hover .draw-center-line::after {
+    width: 110px;
+    background-color: var(--brand-cyan);
+}
+
+/* Timeline Structural Spine Layout */
+.modern-timeline-wrapper {
+    max-width: 960px;
+    padding: 20px 0;
+    margin: 0 auto;
+}
+
+.timeline-vertical-spine {
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--brand-accent) 0%, rgba(0, 229, 255, 0.3) 70%, var(--brand-cyan) 100%);
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* Central Tracker Intersection Nodes */
+.timeline-center-node {
+    width: 14px;
+    height: 14px;
+    background-color: var(--bg-navy-deep);
+    border: 3px solid var(--brand-accent);
+    border-radius: 50%;
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 0 5px var(--bg-navy-deep);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.timeline-block-left .timeline-center-node { left: -7px; }
+.timeline-block-right .timeline-center-node { right: -7px; }
+
+/* Active Terminal Point End-Highlight */
+.active-terminal-node {
+    border-color: var(--brand-cyan) !important;
+    background-color: var(--brand-cyan) !important;
+    box-shadow: 0 0 0 5px var(--bg-navy-deep), 0 0 15px var(--brand-cyan);
+}
+
+/* Milestone Cards Core Mechanics */
+.journey-content-card {
+    background-color: var(--bg-navy-medium);
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+    z-index: 3;
+    overflow: hidden;
+}
+
+.active-highlight-card {
+    border-color: rgba(0, 229, 255, 0.15) !important;
+    box-shadow: 0 5px 20px rgba(0, 229, 255, 0.05);
+}
+
+.journey-card-year {
+    font-size: 1.4rem;
+    color: var(--brand-accent-glow);
+    letter-spacing: -0.5px;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Geometric Interactive Micro-Sliders */
+.hover-accent-strip {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 0; height: 100%;
+    background-color: var(--brand-accent-glow);
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.timeline-block-left .hover-accent-strip { right: 0; }
+.timeline-block-right .hover-accent-strip { left: 0; }
+
+.bg-cyan-strip {
+    background-color: var(--brand-cyan) !important;
+}
+
+/* --- DYNAMIC INTERACTIVE ANIMATION HOVER RULES --- */
+.timeline-row-item:hover .journey-content-card {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(230, 42, 94, 0.15) !important;
+    border-color: rgba(230, 42, 94, 0.3) !important;
+}
+
+/* Targeted structural adjustments for terminal card */
+.timeline-row-item:hover .active-highlight-card {
+    box-shadow: 0 12px 24px rgba(0, 229, 255, 0.2) !important;
+    border-color: var(--brand-cyan) !important;
+}
+
+.timeline-row-item:hover .hover-accent-strip {
+    width: 4px;
+}
+
+.timeline-row-item:hover .timeline-center-node {
+    background-color: var(--brand-accent-glow);
+    border-color: var(--brand-cyan);
+    transform: translateY(-50%) scale(1.3);
+    box-shadow: 0 0 0 5px var(--bg-navy-deep), 0 0 10px var(--brand-accent-glow);
+}
+
+.timeline-row-item:hover .journey-card-year {
+    color: var(--text-pure-white);
+    text-shadow: 0 0 8px var(--brand-accent-glow);
+}
+.timeline-row-item:hover .text-cyan {
+    text-shadow: 0 0 8px var(--brand-cyan);
+}
+
+/* --- MOBILE COMPONENT BREAKPOINT OPTIMIZATION --- */
+@media (max-width: 767.98px) {
+    .timeline-vertical-spine {
+        left: 15px;
+        transform: none;
+    }
+    .timeline-block-left .timeline-center-node,
+    .timeline-block-right .timeline-center-node {
+        left: 8px;
+        right: auto;
+        top: 30px;
+        transform: none;
+    }
+    .timeline-row-item:hover .timeline-center-node {
+        transform: scale(1.3);
+    }
+    .timeline-row-item .text-md-end {
+        text-align: left !important;
+    }
+    .journey-content-card {
+        margin-left: 40px;
+        margin-right: 0 !important;
+    }
+    .timeline-block-left .hover-accent-strip { 
+        left: 0; 
+        right: auto; 
+    }
+    .timeline-row-item {
+        margin-bottom: 35px !important;
+    }
+}
+
+/* our experties */
+
+
+/* Header Context Typographic Links */
+.text-navy { color: var(--bg-navy-medium); }
+.text-cyan { color: var(--brand-cyan) !important; }
+.text-accent-glow { color: var(--brand-accent-glow) !important; }
+.text-pure-white { color: var(--text-pure-white); }
+.max-w-600 { max-width: 600px; }
+
+/* Custom Dynamic Center Header Accent Underline */
+.draw-center-line::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 50px; height: 3px;
+    background-color: var(--brand-accent);
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+}
+.vision-header-block:hover .draw-center-line::after {
+    width: 120px;
+    background-color: var(--bg-navy-medium);
+}
+
+/* Service Card Container Wrapper Frame */
+.expertise-image-card {
+    min-height: 380px;
+    height: 100%;
+    border: 1px solid rgba(4, 21, 41, 0.08);
+    background-color: var(--bg-navy-medium);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+}
+
+/* Image Assets Scaling Mechanics */
+.expertise-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0; left: 0;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1;
+}
+
+/* Deep Branded Gradient Overlay Filter Layer */
+.expertise-card-tint {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(
+        to bottom, 
+        rgba(2, 11, 20, 0.4) 0%, 
+        rgba(4, 21, 41, 0.75) 50%, 
+        var(--bg-navy-medium) 100%
+    );
+    z-index: 2;
+    transition: opacity 0.4s ease, background 0.4s ease;
+}
+
+/* Card Information Body Placements */
+.expertise-card-body {
+    z-index: 3;
+    transform: translateY(10px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Minimalist Icon Badge Blocks */
+.expertise-icon-wrapper {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.bg-cyan-soft { background-color: rgba(0, 229, 255, 0.12); }
+.bg-accent-soft { background-color: rgba(230, 42, 94, 0.12); }
+
+.static-card-title {
+    letter-spacing: -0.3px;
+    font-size: 1.4rem;
+}
+
+/* --- DYNAMIC VISUAL HOVER HOOKS --- */
+.expertise-image-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(2, 11, 20, 0.18) !important;
+}
+
+.expertise-image-card:hover .expertise-card-img {
+    transform: scale(1.06);
+}
+
+.expertise-image-card:hover .expertise-card-tint {
+    background: linear-gradient(
+        to bottom, 
+        rgba(2, 11, 20, 0.2) 0%, 
+        rgba(4, 21, 41, 0.65) 40%, 
+        var(--bg-navy-deep) 100%
+    );
+}
+
+.expertise-image-card:hover .expertise-card-body {
+    transform: translateY(0);
+}
+
+.expertise-image-card:hover .expertise-icon-wrapper {
+    transform: scale(1.15) rotate(5deg);
+}
+
+/* animation */
+
+/* --- INTEGRATED CORE SCROLL ENGINE ARCHITECTURE --- */
+    .reveal-fade-up,
+    .reveal-scale-in,
+    .reveal-slide-left,
+    .reveal-slide-right {
+        opacity: 0 !important;
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        transition: opacity 1.4s cubic-bezier(0.215, 0.61, 0.355, 1), 
+                    transform 1.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+
+    /* Directional Offset Baselines */
+    .reveal-fade-up {
+        transform: translate3d(0, 60px, 0);
+    }
+
+    .reveal-scale-in {
+        transform: translate3d(0, 30px, 0) scale(0.92);
+    }
+
+    .reveal-slide-left {
+        transform: translate3d(-80px, 0, 0);
+    }
+
+    .reveal-slide-right {
+        transform: translate3d(80px, 0, 0);
+    }
+
+    /* Staggered Progression Delay Blocks */
+    .delay-1 { transition-delay: 100ms !important; }
+    .delay-2 { transition-delay: 200ms !important; }
+    .delay-3 { transition-delay: 300ms !important; }
+    .delay-4 { transition-delay: 400ms !important; }
+
+    /* Active Visibility Injection Trigger Class */
+    .scroll-animated.reveal-fade-up,
+    .scroll-animated.reveal-scale-in,
+    .scroll-animated.reveal-slide-left,
+    .scroll-animated.reveal-slide-right {
+        opacity: 1 !important;
+        transform: translate3d(0, 0, 0) scale(1) !important;
+    }
+
+    /* Interactive Soft Hover Scale Add-On for Cards */
+    .expertise-image-card, .journey-content-card {
+        transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+    }
+    .expertise-image-card:hover, .journey-content-card:hover {
+        transform: translateY(-6px) scale(1.015) !important;
+    }
+
+    /* Accessibility Fallback */
+    @media (prefers-reduced-motion: reduce) {
+        .reveal-fade-up, .reveal-scale-in, .reveal-slide-left, .reveal-slide-right {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+    }
+
+    /* testimonial */
+
+    
