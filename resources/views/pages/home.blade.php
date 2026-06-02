@@ -40,7 +40,7 @@
           </div>
         </div>
       </div>
-      <div class="carousel-item" style="background-image: linear-gradient(rgba(25, 25, 25, 0.65), rgba(31, 30, 30, 0.65)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1600&auto=format&fit=crop');">
+      <div class="carousel-item" style="background-image: linear-gradient(rgba(25, 25, 25, 0.65), rgba(31, 30, 30, 0.65)), url('img/manpower.jpeg');">
         <div class="container">
           <div class="row">
             <div class="col-lg-8">

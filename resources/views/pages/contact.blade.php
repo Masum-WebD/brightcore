@@ -46,7 +46,10 @@
             <div class="info-icon-box"><i class="fa-solid fa-phone"></i></div>
             <div class="info-content">
               <h5>{{ __('messages.call_us') }}</h5>
-              <p>{{ $settings['phone'] ?? '+70494524' }}</p>
+              <p>{{ $settings['phone'] ?? '+70494524' }}
+                <br>
+                +974 6670 8653
+              </p>
             </div>
           </div>
 

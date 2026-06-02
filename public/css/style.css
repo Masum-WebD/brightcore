@@ -94,6 +94,20 @@ html {
   margin: 0;
 }
 
+.navbar-brand.brand-text-only {
+  width: auto;
+  font-weight: 700;
+  font-size: 24px;
+  color: #ffffff !important;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.navbar:has(.navbar-toggler[aria-expanded="true"]) .navbar-brand.brand-text-only {
+  color: #000000 !important;
+}
+
 .navbar-brand img {
   width: 100%;
   height: auto;
@@ -155,6 +169,7 @@ html {
 .custom-lang-dropdown {
   position: relative;
   display: inline-block;
+  margin-inline-start: 18px; /* Adds a beautiful space between brand logo/text and language switcher */
 }
 
 .lang-toggle-btn {
@@ -518,7 +533,7 @@ html[dir="rtl"] .hero-slider-section .carousel.carousel-fade .carousel-item-prev
   }
 
   .hero-text {
-    margin-top: 0 !important;
+    margin-top: 30px !important;
     text-align: center;
   }
 
@@ -528,7 +543,7 @@ html[dir="rtl"] .hero-slider-section .carousel.carousel-fade .carousel-item-prev
   }
 
   .hero-text h1 {
-    font-size: 1.7rem;
+    font-size: 35px !important ;
     line-height: 1.25;
   }
 

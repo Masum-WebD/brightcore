@@ -42,12 +42,12 @@
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg fixed-top">
   <div class="container">
-
-    <a class="navbar-brand" href="{{ route('home') }}">
+    
+    <a class="navbar-brand {{ empty($settings['site_logo']) ? 'brand-text-only' : '' }}" href="{{ route('home') }}">
       @if(!empty($settings['site_logo']))
         <img src="{{ asset('img/' . $settings['site_logo']) }}" alt="{{ $settings['site_name'] ?? 'BRIGHTCORE' }}">
       @else
-        {{ $settings['site_name'] ?? 'BRIGHTCORE' }}
+        <span>{{ $settings['site_name'] ?? 'BRIGHTCORE' }}</span>
       @endif
     </a>
 
