@@ -6,6 +6,7 @@ return [
     'nav_services'    => 'خدماتنا',
     'nav_projects'    => 'المشاريع',
     'nav_contact'     => 'اتصل بنا',
+    'explore_services' => 'استكشف الخدمات',
 
     // Footer
     'quick_links'         => 'روابط سريعة',

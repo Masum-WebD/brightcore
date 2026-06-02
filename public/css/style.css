@@ -1,29 +1,29 @@
-*{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family:'Poppins',sans-serif;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
 
-    body{
-      background:#ffff;
-      overflow-x:hidden;
-    }
+body {
+  background: #ffff;
+  overflow-x: hidden;
+}
 
-    html{
-      scroll-behavior:smooth;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    :root{
-      --primary:#0d3b66;
-      --secondary:#1f6feb;
-      --dark:#081b29;
-      --light:#ffffff;
-    }
+:root {
+  --primary: #0d3b66;
+  --secondary: #1f6feb;
+  --dark: #081b29;
+  --light: #ffffff;
+}
 
-    /* Navbar */
+/* Navbar */
 
-   /* =========================
+/* =========================
    Transparent Navbar Default
 ========================= */
 /* =========================
@@ -31,211 +31,316 @@
 ========================= */
 
 .navbar {
-      background: transparent;
-      padding: 18px 0;
-      transition: background-color 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
-      z-index: 999;
-    }
+  background: transparent;
+  padding: 18px 0;
+  transition: background-color 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+  z-index: 999;
+}
 
-    /* স্ক্রোল করার পর মেরুন ব্যাকগ্রাউন্ড স্টেট */
-    .navbar.scrolled {
-      background: #8a1538b2 !important;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-      padding: 14px 0;
-      /* মোবাইলের স্ক্রোলিং ও লাফানো ফিক্স করার জন্য লাফানো অ্যানিমেশনটি বাদ দেওয়া হয়েছে */
-    }
+/* স্ক্রোল করার পর মেরুন ব্যাকগ্রাউন্ড স্টেট */
+.navbar.scrolled {
+  background: #8a1538b2 !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 14px 0;
+  /* মোবাইলের স্ক্রোলিং ও লাফানো ফিক্স করার জন্য লাফানো অ্যানিমেশনটি বাদ দেওয়া হয়েছে */
+}
 
-    /* ==========================================================================
+/* ==========================================================================
        ২. মোবাইল টগল ক্লিক ইফেক্ট (ক্লিক করলে নেভবার সাদা হবে)
        ========================================================================== */
-    /* যখন মোবাইলের ড্রপডাউন মেনুটি ওপেন (expanded) থাকবে */
-    .navbar:has(.navbar-toggler[aria-expanded="true"]) {
-      background: #ffffff !important; /* সম্পূর্ণ সাদা ব্যাকগ্রাউন্ড */
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      padding: 18px 0;
-    }
+/* যখন মোবাইলের ড্রপডাউন মেনুটি ওপেন (expanded) থাকবে */
+.navbar:has(.navbar-toggler[aria-expanded="true"]) {
+  background: #ffffff !important;
+  /* সম্পূর্ণ সাদা ব্যাকগ্রাউন্ড */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 18px 0;
+}
 
-    /* সাদা ব্যাকগ্রাউন্ড অবস্থায় টেক্সট, লোগো এবং আইকন কালার ইনভার্সন */
-    .navbar:has(.navbar-toggler[aria-expanded="true"]) .navbar-brand {
-      color: #000000 !important;
-    }
+/* সাদা ব্যাকগ্রাউন্ড অবস্থায় টেক্সট, লোগো এবং আইকন কালার ইনভার্সন */
+.navbar:has(.navbar-toggler[aria-expanded="true"]) .navbar-brand {
+  color: #000000 !important;
+}
 
-    .navbar:has(.navbar-toggler[aria-expanded="true"]) .nav-link {
-      color: #333333 !important; /* ডার্ক গ্রে যাতে পরিষ্কার পড়া যায় */
-    }
+.navbar:has(.navbar-toggler[aria-expanded="true"]) .nav-link {
+  color: #333333 !important;
+  /* ডার্ক গ্রে যাতে পরিষ্কার পড়া যায় */
+}
 
-    /* সাদা ব্যাকগ্রাউন্ডে ল্যাঙ্গুয়েজ বাটনের লেখার কালার কালো করা */
-    .navbar:has(.navbar-toggler[aria-expanded="true"]) .lang-toggle-btn,
-    .navbar:has(.navbar-toggler[aria-expanded="true"]) .lang-icon,
-    .navbar:has(.navbar-toggler[aria-expanded="true"]) .arrow-icon {
-      color: #000000 !important;
-    }
+/* সাদা ব্যাকগ্রাউন্ডে ল্যাঙ্গুয়েজ বাটনের লেখার কালার কালো করা */
+.navbar:has(.navbar-toggler[aria-expanded="true"]) .lang-toggle-btn,
+.navbar:has(.navbar-toggler[aria-expanded="true"]) .lang-icon,
+.navbar:has(.navbar-toggler[aria-expanded="true"]) .arrow-icon {
+  color: #000000 !important;
+}
 
-    /* সাদা ব্যাকগ্রাউন্ডে লিংকের নিচের অ্যাক্টিভ আন্ডারলাইন থিম মেরুন করা */
-    .navbar:has(.navbar-toggler[aria-expanded="true"]) .nav-link::after {
-      background: #8a1538;
-    }
+/* সাদা ব্যাকগ্রাউন্ডে লিংকের নিচের অ্যাক্টিভ আন্ডারলাইন থিম মেরুন করা */
+.navbar:has(.navbar-toggler[aria-expanded="true"]) .nav-link::after {
+  background: #8a1538;
+}
 
-    /* ==========================================================================
+/* ==========================================================================
        ৩. আপনার বাকি ব্র্যান্ডিং এলিমেন্টগুলোর সিএসএস (হুবহু ফিক্সড)
        ========================================================================== */
-    .navbar-brand {
-      color: #fff !important;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      transition: color 0.3s ease;
-    }
+.navbar-brand {
+  width: 90px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
 
-    .nav-link {
-      color: #fff !important;
-      margin: 0 10px;
-      font-size: 14px;
-      font-weight: 500;
-      position: relative;
-      opacity: 0.85;
-      transition: opacity .3s ease, color 0.3s ease;
-    }
+.navbar-brand img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+}
 
-    .nav-link:hover,
-    .nav-link.active {
-      opacity: 1;
-      color: #ffffff !important;
-    }
+.nav-link {
+  color: #fff !important;
+  margin: 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  opacity: 0.85;
+  transition: opacity .3s ease, color 0.3s ease;
+}
 
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      width: 0%;
-      height: 2px;
-      background: #ffffff;
-      left: 0;
-      bottom: -5px;
-      transition: .4s;
-    }
+.nav-link:hover,
+.nav-link.active {
+  opacity: 1;
+  color: #ffffff !important;
+}
 
-    .nav-link:hover::after,
-    .nav-link.active::after {
-      width: 100%;
-    }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #ffffff;
+  left: 0;
+  bottom: -5px;
+  transition: .4s;
+}
 
-    .contact-btn {
-      background: linear-gradient(45deg,#0a961c);
-      color: #fff !important;
-      padding: 10px 24px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: .4s;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      display: inline-block;
-    }
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
 
-    .contact-btn:hover {
-      transform: translateY(-3px) scale(1.03);
-      color: #fff !important;
-    }
+.contact-btn {
+  background: linear-gradient(45deg, #0a961c);
+  color: #fff !important;
+  padding: 10px 24px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: .4s;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: inline-block;
+}
 
-    /* ল্যাঙ্গুয়েজ ড্রপডাউন */
-    .custom-lang-dropdown {
-      position: relative;
-      display: inline-block;
-    }
-    .lang-toggle-btn {
-      background: transparent;
-      color: #ffffff;
-      border: none;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 8px 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: color 0.3s ease;
-    }
-    .lang-dropdown-menu {
-      position: absolute;
-      top: 100%;
-      right: 0;
-      background: #8a1538e6;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 12px;
-      min-width: 140px;
-      list-style: none;
-      padding: 6px 0;
-      display: none;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-      z-index: 1050;
-    }
-    .custom-lang-dropdown:hover .lang-dropdown-menu {
-      display: block;
-    }
-    .lang-menu-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: #fff;
-      text-decoration: none;
-      padding: 8px 16px;
-      font-size: 14px;
-    }
-    .menu-divider { height: 1px; background-color: rgba(255, 255, 255, 0.15); margin: 4px 0; }
+.contact-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  color: #fff !important;
+}
 
-    /* ഹീറോ സ്ലൈഡർ */
-    .hero-slider-section {
-      position: relative;
-      overflow: hidden;
-      margin-top: -82px; /* নেভবারের নিচে হিরো ইমেজ পুশ করার জন্য */
-    }
+/* ল্যাঙ্গুয়েজ ড্রপডাউন */
+.custom-lang-dropdown {
+  position: relative;
+  display: inline-block;
+}
 
-    .carousel-item {
-      padding-top: 80px;
-      min-height: 100vh;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      display: flex;
-      align-items: center;
-      position: relative;
-      transition: transform 1.2s ease-in-out, opacity 1.2s ease-in-out;
-    }
-    .carousel-item::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.45);
-    }
+.lang-toggle-btn {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s ease;
+}
+
+.lang-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  inset-inline-end: 0;
+  background: #8a1538e6;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  min-width: 140px;
+  list-style: none;
+  padding: 6px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  z-index: 1050;
+}
+
+.lang-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.menu-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.15);
+  margin: 4px 0;
+}
+
+/* ഹീറോ സ്ലൈഡർ */
+.hero-slider-section {
+  position: relative;
+  overflow: hidden;
+  margin-top: -82px;
+  /* নেভবারের নিচে হিরো ইমেজ পুশ করার জন্য */
+}
+
+.carousel-item {
+  padding-top: 80px;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  position: relative;
+  transition: transform 1.2s ease-in-out, opacity 1.2s ease-in-out;
+}
+
+.carousel-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+}
+
 /* =========================
    Hero Slider
 ========================= */
-.hero-slider-section{
-  position:relative;
-  overflow:hidden;
+.hero-slider-section {
+  position: relative;
+  overflow: hidden;
   /* min-height: 100vh; */
   /* height: 120vh; */
 }
 
-.carousel-item{
-  padding-top:50px;
-  min-height:100vh;
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  display:flex;
-  align-items:center;
-  position:relative;
+.carousel-item {
+  padding-top: 50px;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Carousel-fade stacking (fixes blank white slider in RTL / Arabic) */
+.hero-slider-section .carousel.carousel-fade .carousel-inner {
+  position: relative;
+  min-height: 100vh;
+  background-color: #1e1d1d;
+}
+
+.hero-slider-section .carousel.carousel-fade .carousel-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  margin: 0;
+  float: none;
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: 1.2s;
+  z-index: 0;
+}
+
+.hero-slider-section .carousel.carousel-fade .carousel-item.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.hero-slider-section .carousel-item>.container {
+  position: relative;
+  z-index: 2;
+}
+
+html[dir="rtl"] .hero-slider-section .carousel.carousel-fade .carousel-item,
+html[dir="rtl"] .hero-slider-section .carousel.carousel-fade .carousel-item.active,
+html[dir="rtl"] .hero-slider-section .carousel.carousel-fade .carousel-item-next,
+html[dir="rtl"] .hero-slider-section .carousel.carousel-fade .carousel-item-prev {
+  transform: none !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+
+/* Hero slider arrows — one per side in LTR & RTL (no duplicate Bootstrap icons) */
+.hero-slider-section .carousel-control-prev,
+.hero-slider-section .carousel-control-next {
+  width: auto;
+  opacity: 1;
+  z-index: 15 !important;
+  background: none !important;
+  background-image: none !important;
+  border: 0;
+  pointer-events: auto !important;
+}
+
+.hero-slider-section .carousel-control-prev::before,
+.hero-slider-section .carousel-control-prev::after,
+.hero-slider-section .carousel-control-next::before,
+.hero-slider-section .carousel-control-next::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+}
+
+.hero-slider-section .carousel-control-prev-icon,
+.hero-slider-section .carousel-control-next-icon {
+  display: none !important;
+}
+
+.hero-slider-section .carousel-control-prev {
+  left: auto !important;
+  right: auto !important;
+  inset-inline-start: 1.25rem !important;
+  inset-inline-end: auto !important;
+}
+
+.hero-slider-section .carousel-control-next {
+  left: auto !important;
+  right: auto !important;
+  inset-inline-end: 1.25rem !important;
+  inset-inline-start: auto !important;
 }
 
 /* --- Hero Text & Typography --- */
 
-.hero-text{
-    margin-top: 130px;
+.hero-text {
+  margin-top: 140px;
+  position: relative;
+  z-index: 2;
 }
+
 .hero-text h5 {
   color: #5ab3ff;
   letter-spacing: 2px;
@@ -245,10 +350,12 @@
 }
 
 .hero-text h1 {
-  font-size: 70px;
+  font-size: 50px;
   font-weight: 800;
   color: #fff;
   line-height: 1.1;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .hero-text h1 span {
@@ -257,7 +364,7 @@
 
 .hero-text p {
   color: #ddd;
-  max-width: 600px; 
+  max-width: 600px;
   margin-top: 20px;
   font-size: 1.1rem;
   line-height: 1.8;
@@ -289,6 +396,7 @@
     opacity: 0;
     transform: translateY(40px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -349,7 +457,7 @@
 .carousel-indicators .active {
   background-color: #5ab3ff;
   transform: scale(1.2);
-  width: 30px; 
+  width: 30px;
   border-radius: 10px;
 }
 
@@ -358,6 +466,7 @@
   .hero-text h1 {
     font-size: 40px;
   }
+
   .hero-text p {
     font-size: 0.95rem;
   }
@@ -377,61 +486,118 @@
 /* 2. ট্যাবলেট ও ছোট ল্যাপটপ (Tablets Landscape/Portrait) */
 @media (max-width: 991px) {
   .carousel-item {
-    min-height: 60vh; /* ছোট স্ক্রিনে হাইট কিছুটা কমানো হয়েছে যেন ইউজার ফ্রেন্ডলি হয় */
-    padding-top: 60px;
+    min-height: 70vh;
+    /* ছোট স্ক্রিনে হাইট কিছুটা কমানো হয়েছে যেন ইউজার ফ্রেন্ডলি হয় */
+    padding-top: 110px !important;
+    padding-bottom: 50px !important;
   }
+
+  .hero-text {
+    margin-top: 0 !important;
+    text-align: center;
+  }
+
   .hero-text h1 {
-    font-size: 2.8rem;
+    font-size: 2.3rem;
   }
+
   .hero-text p {
-    font-size: 1.1rem;
-    margin: 0 auto;
+    font-size: 1rem;
+    margin: 15px auto 0 !important;
+    max-width: 80%;
   }
 }
 
 /* 3. মোবাইল ডিভাইস (Smartphones) */
 @media (max-width: 767px) {
   .carousel-item {
-    min-height: 60vh; /* মোবাইলের ফুল স্ক্রিন কাভার করার জন্য */
+    min-height: 75vh;
+    /* মোবাইলের ফুল স্ক্রিন কাভার করার জন্য */
+    padding-top: 120px !important;
+    padding-bottom: 60px !important;
   }
+
+  .hero-text {
+    margin-top: 0 !important;
+    text-align: center;
+  }
+
   .hero-text h5 {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     letter-spacing: 1.5px;
   }
+
   .hero-text h1 {
-    font-size: 2.1rem;
-    line-height: 1.2;
+    font-size: 1.7rem;
+    line-height: 1.25;
   }
+
   .hero-text p {
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-  .btn-wrapper {
-    margin-top: 25px;
-  }
-  .hero-btn {
-    padding: 12px 30px;
     font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 12px auto 0 !important;
+    max-width: 90%;
   }
+
+  .btn-wrapper {
+    margin-top: 20px;
+  }
+
+  .hero-btn {
+    padding: 12px 28px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+
   .carousel-indicators {
     bottom: 10px;
+  }
+
+  /* Make arrow control buttons slightly smaller on mobile to avoid covering text */
+  .carousel-control-custom-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 0.85rem;
+  }
+
+  .hero-slider-section .carousel-control-prev {
+    inset-inline-start: 0.35rem !important;
+  }
+
+  .hero-slider-section .carousel-control-next {
+    inset-inline-end: 0.35rem !important;
+  }
+
+  /* Responsive about image height to keep a clean grid flow */
+  .about-img {
+    min-height: 300px;
   }
 }
 
 /* 4. অতি ক্ষুদ্র মোবাইল স্ক্রিন (Small Phones) */
 @media (max-width: 400px) {
   .hero-text h1 {
-    font-size: 1.8rem;
+    font-size: 1.45rem;
+  }
+  .hero-text p {
+    font-size: 0.85rem;
+    max-width: 95%;
+  }
+  .carousel-item {
+    min-height: 80vh;
+    padding-top: 130px !important;
+    padding-bottom: 60px !important;
   }
 }
 
-    /* About */
+/* About */
 
-    /* ==========================================================================
+/* ==========================================================================
    WHO WE ARE SECTION (MODERN PREMIUM UPDATE)
    ========================================================================== */
 .scroll-reveal {
-  padding: 80px 0; /* সেকশনের ওপরে ও নিচে সুন্দর ব্রিদিং স্পেস */
+  padding: 80px 0;
+  /* সেকশনের ওপরে ও নিচে সুন্দর ব্রিদিং স্পেস */
   background: #ffff;
 }
 
@@ -460,7 +626,8 @@
   overflow: hidden;
   border-radius: 24px;
   position: relative;
-  box-shadow: 0 20px 50px rgba(138, 21, 56, 0.15); /* আপনার মেরুন ব্র্যান্ড কালারের হালকা শ্যাডো */
+  box-shadow: 0 20px 50px rgba(138, 21, 56, 0.15);
+  /* আপনার মেরুন ব্র্যান্ড কালারের হালকা শ্যাডো */
   height: 100%;
   min-height: 450px;
 }
@@ -493,7 +660,10 @@
 .about-box::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 4px;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
   background: #8A1538;
   border-radius: 20px 20px 0 0;
   transform: scaleX(0);
@@ -514,9 +684,12 @@
 .about-box i {
   width: 64px;
   height: 64px;
-  background: #eaf3ff; /* আপনার দেওয়া কালার */
-  color: #8A1538;     /* আপনার দেওয়া কালার */
-  border-radius: 16px; /* গোল সার্কেলের বদলে মডার্ন স্কোয়ারিশ-রাউন্ড শেপ */
+  background: #eaf3ff;
+  /* আপনার দেওয়া কালার */
+  color: #8A1538;
+  /* আপনার দেওয়া কালার */
+  border-radius: 16px;
+  /* গোল সার্কেলের বদলে মডার্ন স্কোয়ারিশ-রাউন্ড শেপ */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -562,9 +735,10 @@
   color: #fff;
 }
 
-.services .section-title h2{
+.services .section-title h2 {
   color: #10283b;
 }
+
 .service-card {
   background: #10283b;
   padding: 40px 30px;
@@ -574,445 +748,453 @@
   height: 100%;
   border: 1px solid transparent;
 }
+
 .service-card:hover {
   transform: translateY(-10px);
   border-color: #8A1538;
   background: #13314a;
 }
+
 .service-card i {
   font-size: 50px;
   color: #8A1538;
   margin-bottom: 25px;
   transition: .4s;
 }
+
 .service-card:hover i {
   transform: rotateY(180deg);
 }
+
 .service-card h4 {
   color: #fff;
   margin-bottom: 15px;
   font-weight: 700;
 }
+
 .service-card p {
   color: #cfcfcf;
   line-height: 1.8;
   font-size: 15px;
 }
 
-    /* Why Choose */
+/* Why Choose */
 
-    .why-card{
-      background:#fff;
-      border-radius:20px;
-      padding:35px;
-      box-shadow:0 15px 40px rgba(0,0,0,0.06);
-      transition:.4s;
-      height:100%;
-      margin: 10px;
+.why-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+  transition: .4s;
+  height: 100%;
+  margin: 10px;
+}
+
+.why-card:hover {
+  transform: translateY(-8px);
+}
+
+.why-card i {
+  font-size: 40px;
+  color: #8A1538;
+  margin-bottom: 20px;
+}
+
+.why-card h5 {
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.why-card p {
+  color: #666;
+  line-height: 1.7;
+}
+
+/* Stats */
+
+.stats {
+  background:
+    linear-gradient(rgba(41, 8, 18, 0.817), rgba(41, 8, 31, 0.772)),
+    url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1600&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.stat-box {
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  transition: .4s;
+}
+
+.stat-box:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.stat-box h2 {
+  font-size: 55px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.stat-box p {
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+/* CTA */
+
+.cta {
+  background: linear-gradient(45deg, #3e0b1b, #8A1538);
+  border-radius: 30px;
+  padding: 70px;
+  text-align: center;
+  color: #fff;
+}
+
+.cta h2 {
+  font-size: 50px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.cta p {
+  max-width: 20px;
+  margin: auto;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* Footer */
+
+footer {
+  /* background:#081b29; */
+  background: #700e2c;
+  color: #fff;
+  padding-top: 80px;
+}
+
+footer h4 {
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+footer p {
+  color: #d8d8d8;
+  line-height: 1.8;
+}
+
+footer ul {
+  padding: 0;
+  list-style: none;
+}
+
+footer ul li {
+  margin-bottom: 12px;
+}
+
+footer ul li a {
+  text-decoration: none;
+  color: #d8d8d8;
+  transition: .3s;
+}
+
+footer ul li a:hover {
+  color: #4da3ff;
+  padding-left: 5px;
+}
+
+.social-icons a {
+  width: 42px;
+  height: 42px;
+  background: #13314a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  margin-right: 10px;
+  transition: .4s;
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  background: #1f6feb;
+  transform: translateY(-5px);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 50px;
+  padding: 20px 0;
+  text-align: center;
+  color: #ccc;
+}
+
+/* Animation */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:991px) {
+
+  .hero-text h1 {
+    font-size: 48px;
+  }
+
+  .cta {
+    padding: 50px 30px;
+  }
+
+  .cta h2 {
+    font-size: 35px;
+  }
+
+}
+
+@media(max-width:768px) {
+
+  .hero {
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: 38px;
+  }
+
+  .section-title h2 {
+    font-size: 32px;
+  }
+
+}
+
+
+/* slider */
+
+.client-section {
+  padding: 100px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #0b2a4a;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 72px;
+  font-weight: 900;
+  color: #8A1538;
+  margin-bottom: 20px;
+}
+
+.title-line {
+  width: 120px;
+  height: 5px;
+  background: #8A1538;
+  margin: 0 auto 70px;
+  border-radius: 50px;
+}
+
+/* SLIDER */
+
+.logo-slider {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.logo-track {
+  display: flex;
+  width: calc(250px * 14);
+  animation: scroll 25s linear infinite;
+  align-items: center;
+}
+
+.logo-slider:hover .logo-track {
+  animation-play-state: paused;
+}
+
+.logo-item {
+  width: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  flex-shrink: 0;
+  transition: .4s;
+  opacity: .45;
+}
+
+.logo-item img {
+  max-width: 170px;
+  width: 100%;
+  filter: grayscale(100%);
+  transition: .4s;
+}
+
+.logo-item:hover {
+  opacity: 1;
+  transform: translateY(-8px);
+}
+
+.logo-item:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+/* Fade Effect */
+
+.logo-slider::before,
+.logo-slider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 180px;
+  height: 100%;
+  z-index: 2;
+}
+
+.logo-slider::before {
+  left: 0;
+  background: linear-gradient(to right, #f5f7fb 0%, transparent 100%);
+}
+
+.logo-slider::after {
+  right: 0;
+  background: linear-gradient(to left, #f5f7fb 0%, transparent 100%);
+}
+
+/* Animation */
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(calc(-250px * 7));
+  }
+}
+
+/* BUTTON */
+
+.client-btn {
+  margin-top: 70px;
+  text-align: center;
+}
+
+.client-btn a {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  background: #8A1538;
+  color: #fff;
+  text-decoration: none;
+  padding: 28px 60px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 28px;
+  transition: .4s;
+  box-shadow: 0 15px 35px rgba(20, 63, 124, .2);
+}
+
+.client-btn a:hover {
+  transform: translateY(-6px);
+  background: #1F1F1F;
+  box-shadow: 0 20px 40px rgba(20, 63, 124, .3);
+}
+
+/* Responsive */
+
+@media(max-width:991px) {
+
+  .section-title {
+    font-size: 52px;
+  }
+
+  .client-btn a {
+    font-size: 20px;
+    padding: 22px 40px;
+  }
+
+}
+
+@media(max-width:576px) {
+
+  .section-title {
+    font-size: 36px;
+  }
+
+  .logo-item {
+    width: 180px;
+  }
+
+  .logo-track {
+    width: calc(180px * 14);
+  }
+
+  @keyframes scroll {
+    100% {
+      transform: translateX(calc(-180px * 7));
     }
+  }
 
-    .why-card:hover{
-      transform:translateY(-8px);
-    }
+  .client-btn a {
+    font-size: 16px;
+    padding: 18px 28px;
+  }
 
-    .why-card i{
-      font-size:40px;
-      color:#8A1538;
-      margin-bottom:20px;
-    }
+}
 
-    .why-card h5{
-      font-weight:700;
-      margin-bottom:15px;
-    }
 
-    .why-card p{
-      color:#666;
-      line-height:1.7;
-    }
+/* Our Exparties */
 
-    /* Stats */
 
-    .stats{
-      background:
-      linear-gradient(rgba(41, 8, 18, 0.817),rgba(41, 8, 31, 0.772)),
-      url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1600&auto=format&fit=crop');
-      background-size:cover;
-      background-position:center;
-      color:#fff;
-    }
-
-    .stat-box{
-      text-align:center;
-      padding:40px 20px;
-      border:1px solid rgba(255,255,255,0.1);
-      border-radius:20px;
-      transition:.4s;
-    }
-
-    .stat-box:hover{
-      transform:translateY(-10px);
-      background:rgba(255,255,255,0.05);
-    }
-
-    .stat-box h2{
-      font-size:55px;
-      font-weight:800;
-      color:#ffffff;
-    }
-
-    .stat-box p{
-      letter-spacing:1px;
-      margin-top:10px;
-    }
-
-    /* CTA */
-
-    .cta{
-      background:linear-gradient(45deg,#3e0b1b,#8A1538);
-      border-radius:30px;
-      padding:70px;
-      text-align:center;
-      color:#fff;
-    }
-
-    .cta h2{
-      font-size:50px;
-      font-weight:800;
-      margin-bottom:20px;
-    }
-
-    .cta p{
-      max-width:20px;
-      margin:auto;
-      line-height:1.8;
-      margin-bottom:30px;
-    }
-
-    /* Footer */
-
-    footer{
-      /* background:#081b29; */
-      background: #700e2c;
-      color:#fff;
-      padding-top:80px;
-    }
-
-    footer h4{
-      font-weight:700;
-      margin-bottom:25px;
-    }
-
-    footer p{
-      color:#d8d8d8;
-      line-height:1.8;
-    }
-
-    footer ul{
-      padding:0;
-      list-style:none;
-    }
-
-    footer ul li{
-      margin-bottom:12px;
-    }
-
-    footer ul li a{
-      text-decoration:none;
-      color:#d8d8d8;
-      transition:.3s;
-    }
-
-    footer ul li a:hover{
-      color:#4da3ff;
-      padding-left:5px;
-    }
-
-    .social-icons a{
-      width:42px;
-      height:42px;
-      background:#13314a;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      border-radius:50%;
-      color:#fff;
-      margin-right:10px;
-      transition:.4s;
-      text-decoration:none;
-    }
-
-    .social-icons a:hover{
-      background:#1f6feb;
-      transform:translateY(-5px);
-    }
-
-    .footer-bottom{
-      border-top:1px solid rgba(255,255,255,0.08);
-      margin-top:50px;
-      padding:20px 0;
-      text-align:center;
-      color:#ccc;
-    }
-
-    /* Animation */
-
-    @keyframes fadeUp{
-      from{
-        opacity:0;
-        transform:translateY(50px);
-      }
-      to{
-        opacity:1;
-        transform:translateY(0);
-      }
-    }
-
-    @media(max-width:991px){
-
-      .hero-text h1{
-        font-size:48px;
-      }
-
-      .cta{
-        padding:50px 30px;
-      }
-
-      .cta h2{
-        font-size:35px;
-      }
-
-    }
-
-    @media(max-width:768px){
-
-      .hero{
-        text-align:center;
-      }
-
-      .hero-text h1{
-        font-size:38px;
-      }
-
-      .section-title h2{
-        font-size:32px;
-      }
-
-    }
-
-
-    /* slider */
-
-     .client-section{
-      padding:100px 0;
-      overflow:hidden;
-      position:relative;
-    }
-
-    .section-subtitle{
-      text-align:center;
-      color:#0b2a4a;
-      font-weight:700;
-      letter-spacing:6px;
-      text-transform:uppercase;
-      margin-bottom:20px;
-      font-size:14px;
-    }
-
-    .section-title{
-      text-align:center;
-      font-size:72px;
-      font-weight:900;
-      color:#8A1538;
-      margin-bottom:20px;
-    }
-
-    .title-line{
-      width:120px;
-      height:5px;
-      background:#8A1538;
-      margin:0 auto 70px;
-      border-radius:50px;
-    }
-
-    /* SLIDER */
-
-    .logo-slider{
-      overflow:hidden;
-      position:relative;
-      width:100%;
-    }
-
-    .logo-track{
-      display:flex;
-      width:calc(250px * 14);
-      animation:scroll 25s linear infinite;
-      align-items:center;
-    }
-
-    .logo-slider:hover .logo-track{
-      animation-play-state:paused;
-    }
-
-    .logo-item{
-      width:250px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:20px;
-      flex-shrink:0;
-      transition:.4s;
-      opacity:.45;
-    }
-
-    .logo-item img{
-      max-width:170px;
-      width:100%;
-      filter:grayscale(100%);
-      transition:.4s;
-    }
-
-    .logo-item:hover{
-      opacity:1;
-      transform:translateY(-8px);
-    }
-
-    .logo-item:hover img{
-      filter:grayscale(0%);
-      transform:scale(1.05);
-    }
-
-    /* Fade Effect */
-
-    .logo-slider::before,
-    .logo-slider::after{
-      content:'';
-      position:absolute;
-      top:0;
-      width:180px;
-      height:100%;
-      z-index:2;
-    }
-
-    .logo-slider::before{
-      left:0;
-      background:linear-gradient(to right,#f5f7fb 0%, transparent 100%);
-    }
-
-    .logo-slider::after{
-      right:0;
-      background:linear-gradient(to left,#f5f7fb 0%, transparent 100%);
-    }
-
-    /* Animation */
-
-    @keyframes scroll{
-      0%{
-        transform:translateX(0);
-      }
-      100%{
-        transform:translateX(calc(-250px * 7));
-      }
-    }
-
-    /* BUTTON */
-
-    .client-btn{
-      margin-top:70px;
-      text-align:center;
-    }
-
-    .client-btn a{
-      display:inline-flex;
-      align-items:center;
-      gap:15px;
-      background:#8A1538;
-      color:#fff;
-      text-decoration:none;
-      padding:28px 60px;
-      border-radius:14px;
-      font-weight:800;
-      font-size:28px;
-      transition:.4s;
-      box-shadow:0 15px 35px rgba(20,63,124,.2);
-    }
-
-    .client-btn a:hover{
-      transform:translateY(-6px);
-      background:#1F1F1F;
-      box-shadow:0 20px 40px rgba(20,63,124,.3);
-    }
-
-    /* Responsive */
-
-    @media(max-width:991px){
-
-      .section-title{
-        font-size:52px;
-      }
-
-      .client-btn a{
-        font-size:20px;
-        padding:22px 40px;
-      }
-
-    }
-
-    @media(max-width:576px){
-
-      .section-title{
-        font-size:36px;
-      }
-
-      .logo-item{
-        width:180px;
-      }
-
-      .logo-track{
-        width:calc(180px * 14);
-      }
-
-      @keyframes scroll{
-        100%{
-          transform:translateX(calc(-180px * 7));
-        }
-      }
-
-      .client-btn a{
-        font-size:16px;
-        padding:18px 28px;
-      }
-
-    }
-
-
-    /* Our Exparties */
-
-
-   /* ==========================================================================
+/* ==========================================================================
    EXPERTISE SECTION (ULTRA-COOL ACCORDION HOVER)
    ========================================================================== */
 .expertise-section {
-    background-color: #051322; 
-    padding: 100px 0;
+  background-color: #051322;
+  padding: 100px 0;
 }
 
 /* প্রতিটা কলামের মডার্ন বর্ডার ও কন্টেইনার */
 .expertise-col {
-    position: relative;
-    height: 550px; 
-    overflow: hidden;
-    border-right: 1px solid rgba(255, 255, 255, 0.05);
-    transition: all 0.7s cubic-bezier(0.2, 1, 0.22, 1); /* সুপার স্মুথ ইলাস্টিক ট্রানজিশন */
-    cursor: pointer;
+  position: relative;
+  height: 550px;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.7s cubic-bezier(0.2, 1, 0.22, 1);
+  /* সুপার স্মুথ ইলাস্টিক ট্রানজিশন */
+  cursor: pointer;
 }
 
 .expertise-col:last-child {
-    border-right: none;
+  border-right: none;
 }
 
 .text-info {
-   color: #8A1538;
+  color: #8A1538;
 }
 
 .services h6 {
@@ -1021,98 +1203,113 @@
 
 /* ব্যাকগ্রাউন্ড ইমেজের সিনেমাটিক মোশন */
 .expertise-col-bg {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 110%; /* এক্সট্রা হাইট টপ-মুভমেন্টের জন্য */
-    background-size: cover;
-    background-position: center;
-    opacity: 0.2;
-    transition: transform 0.8s cubic-bezier(0.2, 1, 0.22, 1), opacity 0.6s ease, filter 0.6s ease;
-    filter: grayscale(80%) contrast(1.1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 110%;
+  /* এক্সট্রা হাইট টপ-মুভমেন্টের জন্য */
+  background-size: cover;
+  background-position: center;
+  opacity: 0.2;
+  transition: transform 0.8s cubic-bezier(0.2, 1, 0.22, 1), opacity 0.6s ease, filter 0.6s ease;
+  filter: grayscale(80%) contrast(1.1);
 }
 
 /* গ্রেডিয়েন্ট ওভারলে - যা নিচ থেকে টেক্সটকে প্রটেক্ট করবে */
 .expertise-overlay {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: linear-gradient(to top, #051322 0%, rgba(5, 19, 34, 0.5) 50%, transparent 100%);
-    z-index: 1;
-    transition: all 0.6s cubic-bezier(0.2, 1, 0.22, 1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, #051322 0%, rgba(5, 19, 34, 0.5) 50%, transparent 100%);
+  z-index: 1;
+  transition: all 0.6s cubic-bezier(0.2, 1, 0.22, 1);
 }
 
 /* কন্টেন্ট বক্সকে নিচে পুশ করা হয়েছে যাতে হোভার করলে ওপরে উঠে */
 .expertise-content {
-    position: absolute;
-    bottom: 0; left: 0; width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: flex-end; /* নিচে সেট করা হয়েছে */
-    justify-content: flex-start;
-    z-index: 3;
-    padding: 40px 30px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  /* নিচে সেট করা হয়েছে */
+  justify-content: flex-start;
+  z-index: 3;
+  padding: 40px 30px;
 }
 
 /* টাইটেল অ্যানিমেশন - রোটেশন বাদ দিয়ে নিচ থেকে রাইজ করার মোশন */
 .expertise-title {
-    color: #ffffff;
-    font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    line-height: 1.4;
-    margin-bottom: 0;
-    position: relative;
-    transform: translateY(15px); /* শুরুতে একটু নিচে থাকবে */
-    transition: all 0.6s cubic-bezier(0.2, 1, 0.22, 1);
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.4;
+  margin-bottom: 0;
+  position: relative;
+  transform: translateY(15px);
+  /* শুরুতে একটু নিচে থাকবে */
+  transition: all 0.6s cubic-bezier(0.2, 1, 0.22, 1);
 }
 
 /* টাইটেলের নিচে মডার্ন ডট/লাইন ইন্ডিকেটর */
 .expertise-title::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 0;
-    width: 30px;
-    height: 3px;
-    background: #8A1538; /* আপনার সিগনেচার মেরুন কালার */
-    border-radius: 2px;
-    transition: all 0.5s ease;
-    opacity: 0.5;
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 30px;
+  height: 3px;
+  background: #8A1538;
+  /* আপনার সিগনেচার মেরুন কালার */
+  border-radius: 2px;
+  transition: all 0.5s ease;
+  opacity: 0.5;
 }
 
 /* ==========================================================================
    🔥 নতুন সম্পূর্ণ ভিন্ন হোভার অ্যানিমেশন ম্যাট্রিক্স
    ========================================================================== */
 @media (min-width: 768px) {
-    /* হোভার করলে কলামটি মডার্ন স্টাইলে চওড়া হবে */
-    .expertise-col:hover {
-        flex: 1.6; 
-        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-    }
+
+  /* হোভার করলে কলামটি মডার্ন স্টাইলে চওড়া হবে */
+  .expertise-col:hover {
+    flex: 1.6;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  }
 }
 
 /* হোভার করলে ইমেজ ওপরে স্ক্রোল আপ হবে এবং রঙিন হবে */
 .expertise-col:hover .expertise-col-bg {
-    opacity: 0.7;
-    transform: translateY(-5%); /* প্যারালাক্স ট্রাভেল মোশন */
-    filter: grayscale(0%) contrast(1);
+  opacity: 0.7;
+  transform: translateY(-5%);
+  /* প্যারালাক্স ট্রাভেল মোশন */
+  filter: grayscale(0%) contrast(1);
 }
 
 /* হোভার করলে পেছনের ওভারলে আপনার থিম কালারের সাথে মিক্স হবে */
 .expertise-col:hover .expertise-overlay {
-    background: linear-gradient(to top, #051322 5%, rgba(138, 21, 56, 0.4) 60%, transparent 100%);
+  background: linear-gradient(to top, #051322 5%, rgba(138, 21, 56, 0.4) 60%, transparent 100%);
 }
 
 /* হোভার করলে লেখা সুন্দরভাবে ওপরে স্লাইড হয়ে লাইনের সাইজ বেড়ে যাবে */
 .expertise-col:hover .expertise-title {
-    transform: translateY(0);
-    color: #ffffff !important;
-    letter-spacing: 2.5px;
-    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transform: translateY(0);
+  color: #ffffff !important;
+  letter-spacing: 2.5px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 .expertise-col:hover .expertise-title::after {
-    width: 60px;
-    background: #00bac6; /* হাইলাইট সায়ান কালার */
-    opacity: 1;
+  width: 60px;
+  background: #00bac6;
+  /* হাইলাইট সায়ান কালার */
+  opacity: 1;
 }
 
 
@@ -1121,121 +1318,121 @@
 
 /* --- Certifications Section Styling --- */
 .certifications-section {
-    background-color: #ffffff;
-    border-radius: 6px;
+  background-color: #ffffff;
+  border-radius: 6px;
 }
 
 .cert-subtitle {
-    color: #8A1538;
-    font-weight: 700;
-    font-size: 0.9rem;
-    letter-spacing: 2px;
-    position: relative;
-    display: inline-block;
+  color: #8A1538;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
 }
 
 .cert-subtitle::after {
-    content: '';
-    position: absolute;
-    bottom: -6px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 40px;
-    height: 3px;
-    background-color: #8A1538;
-    border-radius: 2px;
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background-color: #8A1538;
+  border-radius: 2px;
 }
 
 .cert-title {
-    color: #0d233a;
+  color: #0d233a;
 }
 
 /* 4 Core White Cards */
 .credential-card {
-    background: #ffffff;
-    border: 1px solid rgba(13, 35, 58, 0.06);
-    padding: 35px 20px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(13, 35, 58, 0.03);
-    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-    margin: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(13, 35, 58, 0.06);
+  padding: 35px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(13, 35, 58, 0.03);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  margin: 10px;
 }
 
 .cred-icon-wrap {
-    width: 65px;
-    height: 65px;
-    background: rgba(26, 115, 232, 0.06);
-    /* color: #1a73e8; */
-    color: #8A1538;
-    font-size: 1.6rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    margin: 0 auto;
-    transition: all 0.4s ease;
+  width: 65px;
+  height: 65px;
+  background: rgba(26, 115, 232, 0.06);
+  /* color: #1a73e8; */
+  color: #8A1538;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 auto;
+  transition: all 0.4s ease;
 }
 
 /* White Card Hover Effects */
 .credential-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(13, 35, 58, 0.08);
-    border-color: rgba(26, 115, 232, 0.2);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(13, 35, 58, 0.08);
+  border-color: rgba(26, 115, 232, 0.2);
 }
 
 .credential-card:hover .cred-icon-wrap {
-    background: #8A1538;
-    color: #ffffff;
-    transform: rotateY(180deg);
+  background: #8A1538;
+  color: #ffffff;
+  transform: rotateY(180deg);
 }
 
 /* 🔥 3D Glassmorphic Container (As seen in bottom screenshot panel) */
 .glass-showcase-container {
-    background: linear-gradient(135deg, #8A1538 0%, #061524 100%);
-    border-radius: 20px;
-    box-shadow: 0 25px 50px rgba(5, 19, 34, 0.25);
-    position: relative;
-    overflow: hidden;
-    z-index: 1;
+  background: linear-gradient(135deg, #8A1538 0%, #061524 100%);
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(5, 19, 34, 0.25);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
 }
 
 /* Glowing background highlight inside the glass container */
 .glass-showcase-container::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -20%;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(0, 186, 198, 0.15) 0%, transparent 70%);
-    z-index: -1;
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0, 186, 198, 0.15) 0%, transparent 70%);
+  z-index: -1;
 }
 
 /* Hologram Stats/Items */
 .hologram-display-box {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 30px;
-    border-radius: 16px;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
 }
 
 .hologram-item {
-    text-align: center;
-    padding: 15px;
-    transition: all 0.3s ease;
+  text-align: center;
+  padding: 15px;
+  transition: all 0.3s ease;
 }
 
 .hologram-item i {
-    filter: drop-shadow(0 0 8px rgba(0, 186, 198, 0.4));
-    transition: all 0.3s ease;
+  filter: drop-shadow(0 0 8px rgba(0, 186, 198, 0.4));
+  transition: all 0.3s ease;
 }
 
 .hologram-item:hover i {
-    transform: scale(1.15);
-    filter: drop-shadow(0 0 15px rgba(0, 186, 198, 0.8));
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 15px rgba(0, 186, 198, 0.8));
 }
 
 
@@ -1266,7 +1463,8 @@
 
 /* Color icon accent updates */
 .lang-icon {
-  color: #ffffff; /* Your custom warm brand yellow tint */
+  color: #ffffff;
+  /* Your custom warm brand yellow tint */
 }
 
 .arrow-icon {
@@ -1274,18 +1472,32 @@
   transition: transform 0.3s ease;
 }
 
-/* Dropdown visibility configuration using smooth hover state mechanics */
-.custom-lang-dropdown:hover .lang-dropdown-menu {
+/* Hover bridge — prevents gap between button and menu from closing dropdown */
+.custom-lang-dropdown::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 14px;
+}
+
+/* Dropdown visibility: hover + click (.is-open) */
+.custom-lang-dropdown:hover .lang-dropdown-menu,
+.custom-lang-dropdown.is-open .lang-dropdown-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  pointer-events: auto;
 }
 
-.custom-lang-dropdown:hover .arrow-icon {
+.custom-lang-dropdown:hover .arrow-icon,
+.custom-lang-dropdown.is-open .arrow-icon {
   transform: rotate(180deg);
 }
 
-.custom-lang-dropdown:hover .lang-toggle-btn {
+.custom-lang-dropdown:hover .lang-toggle-btn,
+.custom-lang-dropdown.is-open .lang-toggle-btn {
   opacity: 1;
   color: #ffc107;
 }
@@ -1294,26 +1506,29 @@
 .lang-dropdown-menu {
   position: absolute;
   top: 100%;
-  right: 0;
-  background: #8a1538f2; /* Styled maroon translucent base */
+  inset-inline-end: 0;
+  background: #8a1538f2;
+  /* Styled maroon translucent base */
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   min-width: 140px;
-  margin-top: 8px;
+  margin-top: 0;
   padding: 6px 0;
   list-style: none;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  
+  z-index: 1050;
+
   /* Initial hidden state parameters for hardware-accelerated fluid transitions */
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
+  pointer-events: none;
   will-change: transform, opacity;
   transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1),
-              visibility 0.3s cubic-bezier(0.25, 1, 0.5, 1),
-              transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    visibility 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 /* Language Selection Anchor Links */

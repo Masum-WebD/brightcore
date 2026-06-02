@@ -1,5 +1,5 @@
 <?php
-// database/seeders/DatabaseSeeder.php
+
 
 namespace Database\Seeders;
 
@@ -30,9 +30,8 @@ class DatabaseSeeder extends Seeder
             'address_en'       => 'Bin Dirham Plaza, Floor 4 Office 409, Building 113, Street 220, Zone 25, B Ring Road, Doha.',
             'address_ar'       => 'برج بن درهم، الطابق الرابع، مكتب 409، مبنى 113، شارع 220، المنطقة 25، الطريق الدائري B، الدوحة.',
             'facebook'         => '#',
-            'linkedin'         => '#',
+            'tiktok'           => '#',
             'instagram'        => '#',
-            'twitter'          => '#',
             'footer_about_en'  => 'Professional manpower recruitment and staffing solutions for construction, office, industrial and international businesses.',
             'footer_about_ar'  => 'حلول احترافية للتوظيف ووضع الكوادر البشرية لقطاعات البناء والمكاتب والصناعة والأعمال الدولية.',
             'copyright'        => '2026 BRIGHTCORE. All Rights Reserved.',

@@ -69,9 +69,9 @@
           </div>
 
           <div class="contact-socials">
-            <a href="{{ $settings['twitter'] ?? '#' }}" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="{{ $settings['linkedin'] ?? '#' }}" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
             <a href="{{ $settings['facebook'] ?? '#' }}" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="{{ $settings['tiktok'] ?? '#' }}" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="{{ $settings['instagram'] ?? '#' }}" target="_blank"><i class="fa-brands fa-instagram"></i></a>
           </div>
         </div>
       </div>

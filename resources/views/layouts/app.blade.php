@@ -18,12 +18,26 @@
 
   @if(app()->getLocale() == 'ar')
   <style>
-    body, * { font-family: 'Tajawal', sans-serif !important; }
+    body { font-family: 'Tajawal', sans-serif !important; }
     .navbar-brand { letter-spacing: 0 !important; }
+    /* Keep Font Awesome icon fonts — universal * selector was breaking icons */
+    .fa-solid, .fas { font-family: "Font Awesome 6 Free" !important; font-weight: 900 !important; }
+    .fa-regular, .far { font-family: "Font Awesome 6 Free" !important; font-weight: 400 !important; }
+    .fa-brands, .fab { font-family: "Font Awesome 6 Brands" !important; font-weight: 400 !important; }
+    /* Readable navbar over hero on home (RTL) */
+    body.page-home .navbar:not(.scrolled) {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 100%);
+    }
+    .page-home .carousel-item.active .hero-text h1,
+    .page-home .carousel-item.active .hero-text p,
+    .page-home .carousel-item.active .hero-text h5,
+    .page-home .carousel-item.active .hero-btn {
+      animation-fill-mode: forwards;
+    }
   </style>
   @endif
 </head>
-<body>
+<body class="{{ request()->routeIs('home') ? 'page-home' : '' }}">
 
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg fixed-top">
@@ -31,7 +45,7 @@
 
     <a class="navbar-brand" href="{{ route('home') }}">
       @if(!empty($settings['site_logo']))
-        <img src="{{ asset('img/' . $settings['site_logo']) }}" alt="{{ $settings['site_name'] ?? 'BRIGHTCORE' }}" style="height:40px;">
+        <img src="{{ asset('img/' . $settings['site_logo']) }}" alt="{{ $settings['site_name'] ?? 'BRIGHTCORE' }}">
       @else
         {{ $settings['site_name'] ?? 'BRIGHTCORE' }}
       @endif
@@ -39,7 +53,7 @@
 
     <!-- Language Switcher -->
     <div class="custom-lang-dropdown" id="languageSwitcher">
-      <button class="lang-toggle-btn" aria-haspopup="true" aria-expanded="false">
+      <button type="button" class="lang-toggle-btn" aria-haspopup="true" aria-expanded="false">
         <i class="fa-solid fa-globe lang-icon"></i>
         <span class="current-lang-label">{{ app()->getLocale() == 'ar' ? 'العربية' : 'English' }}</span>
         <i class="fa-solid fa-chevron-down arrow-icon"></i>
@@ -84,7 +98,7 @@
         </li>
         <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
           <a href="https://wa.me/{{ $settings['whatsapp'] ?? '' }}" class="contact-btn" target="_blank">
-            <i class="fa-brands fa-whatsapp"></i> {{ $settings['phone'] ?? '+70494524' }}
+            <i class="fa-brands fa-whatsapp"></i> {{ $settings['phone'] ?? '+974 7049 4524' }}
           </a>
         </li>
       </ul>
@@ -103,10 +117,9 @@
         <h4>{{ $settings['site_name'] ?? 'BRIGHTCORE' }}</h4>
         <p>{{ app()->getLocale() == 'ar' ? ($settings['footer_about_ar'] ?? '') : ($settings['footer_about_en'] ?? '') }}</p>
         <div class="social-icons mt-4">
-          <a href="{{ $settings['facebook'] ?? '#' }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
-          <a href="{{ $settings['linkedin'] ?? '#' }}" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-          <a href="{{ $settings['instagram'] ?? '#' }}" target="_blank"><i class="fab fa-instagram"></i></a>
-          <a href="{{ $settings['twitter'] ?? '#' }}" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="{{ $settings['facebook'] ?? '#' }}" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="{{ $settings['tiktok'] ?? '#' }}" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="{{ $settings['instagram'] ?? '#' }}" target="_blank"><i class="fa-brands fa-instagram"></i></a>
         </div>
       </div>
       <div class="col-lg-2">
@@ -134,6 +147,7 @@
         <ul>
           <li>Email: {{ $settings['email'] ?? 'info@brightcore.qa' }}</li>
           <li>Phone: {{ $settings['phone'] ?? '+70494524' }}</li>
+          <li>Phone: +974 6670 8653</li>
           <li>{{ app()->getLocale() == 'ar' ? ($settings['address_ar'] ?? '') : ($settings['address_en'] ?? '') }}</li>
         </ul>
       </div>

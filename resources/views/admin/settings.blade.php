@@ -92,19 +92,14 @@
                    value="{{ $settings['facebook'] ?? '' }}" placeholder="https://facebook.com/brightcore">
           </div>
           <div class="col-md-6">
-            <label class="form-label-admin"><i class="fa-brands fa-linkedin-in me-2" style="color:#0a66c2;"></i>LinkedIn URL</label>
-            <input type="url" name="linkedin" class="form-control-admin"
-                   value="{{ $settings['linkedin'] ?? '' }}" placeholder="https://linkedin.com/company/brightcore">
+            <label class="form-label-admin"><i class="fa-brands fa-tiktok me-2" style="color:#000000;"></i>TikTok URL</label>
+            <input type="url" name="tiktok" class="form-control-admin"
+                   value="{{ $settings['tiktok'] ?? '' }}" placeholder="https://tiktok.com/@brightcore">
           </div>
           <div class="col-md-6">
             <label class="form-label-admin"><i class="fa-brands fa-instagram me-2" style="color:#e1306c;"></i>Instagram URL</label>
             <input type="url" name="instagram" class="form-control-admin"
                    value="{{ $settings['instagram'] ?? '' }}" placeholder="https://instagram.com/brightcore">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label-admin"><i class="fa-brands fa-x-twitter me-2"></i>Twitter / X URL</label>
-            <input type="url" name="twitter" class="form-control-admin"
-                   value="{{ $settings['twitter'] ?? '' }}" placeholder="https://x.com/brightcore">
           </div>
         </div>
       </div>

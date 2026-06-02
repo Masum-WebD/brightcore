@@ -1,5 +1,4 @@
 <?php
-// app/Http/Controllers/Admin/SettingsController.php
 
 namespace App\Http\Controllers\Admin;
 
@@ -19,8 +18,8 @@ class SettingsController extends Controller
     public function update(Request $request) {
         $fields = [
             'site_name', 'site_logo', 'phone', 'whatsapp', 'email',
-            'address_en', 'address_ar', 'facebook', 'linkedin',
-            'instagram', 'twitter', 'footer_about_en', 'footer_about_ar', 'copyright'
+            'address_en', 'address_ar', 'facebook', 'tiktok',
+            'instagram', 'footer_about_en', 'footer_about_ar', 'copyright'
         ];
         foreach ($fields as $field) {
             DB::table('settings')->updateOrInsert(

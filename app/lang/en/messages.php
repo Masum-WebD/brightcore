@@ -6,6 +6,7 @@ return [
     'nav_services'    => 'Services',
     'nav_projects'    => 'Projects',
     'nav_contact'     => 'Contact',
+    'explore_services' => 'Explore Services',
 
     // Footer
     'quick_links'         => 'Quick Links',

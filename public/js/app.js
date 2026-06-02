@@ -3,6 +3,29 @@
 document.addEventListener('DOMContentLoaded', function () {
 
   // =====================
+  // Language dropdown (click + stable hover)
+  // =====================
+  const langSwitcher = document.getElementById('languageSwitcher');
+  if (langSwitcher) {
+    const langBtn = langSwitcher.querySelector('.lang-toggle-btn');
+    if (langBtn) {
+      langBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = langSwitcher.classList.toggle('is-open');
+        langBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
+    document.addEventListener('click', function () {
+      langSwitcher.classList.remove('is-open');
+      if (langBtn) langBtn.setAttribute('aria-expanded', 'false');
+    });
+    langSwitcher.addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+  }
+
+  // =====================
   // Navbar scroll effect
   // =====================
   window.addEventListener('scroll', function () {

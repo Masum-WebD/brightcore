@@ -14,39 +14,55 @@
 <section class="hero-slider-section p-0 mb-5">
   <div id="dynamicHeroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6000">
     <div class="carousel-inner">
-      <div class="carousel-item active" style="background-image:linear-gradient(rgba(30,29,29,.65),rgba(34,33,33,.65)),url('{{ asset('img/Red-Modern-Travel-Instagram-Post-1280-×-720-px-82.jpg') }}');">
-        <div class="container"><div class="row"><div class="col-lg-8">
-          <div class="hero-text">
-            <h1>Building Strong <span style="color:#e62760;">Workforces</span> For Every Industry</h1>
-            <p>We provide heavy industrial technicians, certified engineers, and tactical workforce deployment for enterprise business globally.</p>
-            <a href="{{ route('services') }}" class="hero-btn">{{ __('messages.nav_services') }}</a>
+      <div class="carousel-item active" style="background-image: linear-gradient(rgba(30, 29, 29, 0.436), rgba(34, 33, 33, 0.377)), url('{{ asset('img/Artificial Island QATAR.jpg.jpeg') }}');">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-8">
+              <div class="hero-text">
+                <h1>Building Strong <span style="color: #e62760;">Workforces</span> For Every Industry</h1>
+                <p>We provide heavy industrial technicians, certified engineers, and tactical workforce deployment for enterprise business globally.</p>
+                <a href="{{ route('services') }}" class="hero-btn">{{ __('messages.explore_services') }}</a>
+              </div>
+            </div>
           </div>
-        </div></div></div>
+        </div>
       </div>
-      <div class="carousel-item" style="background-image:linear-gradient(rgba(23,23,23,.7),rgba(38,37,37,.7)),url('{{ asset('img/file_1777128764.png') }}');">
-        <div class="container"><div class="row"><div class="col-lg-8">
-          <div class="hero-text">
-            <h1>Empowering Offices With <span style="color:#e62760;">Expert</span> Capital</h1>
-            <p>From executive assistants to administrative managers, we source highly trained personnel to streamline your daily corporate operations.</p>
-            <a href="{{ route('services') }}" class="hero-btn">View Specializations</a>
+      <div class="carousel-item" style="background-image: linear-gradient(rgba(23, 23, 23, 0.7), rgba(38, 37, 37, 0.7)), url('{{ asset('img/file_1777128764.png') }}');">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-8">
+              <div class="hero-text">
+                <h1>ARCHITECTING <span style="color: #e62760;"> WORKFORCE</span> SOLUTIONS</h1>
+                <p>Instantly scale your business operations with our certified manpower solutions, skilled labor supply, and professional workforce specialists across Qatar.</p>
+                <a href="{{ route('services') }}" class="hero-btn">View Specializations</a>
+              </div>
+            </div>
           </div>
-        </div></div></div>
+        </div>
       </div>
-      <div class="carousel-item" style="background-image:linear-gradient(rgba(25,25,25,.65),rgba(31,30,30,.65)),url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1600&auto=format&fit=crop');">
-        <div class="container"><div class="row"><div class="col-lg-8">
-          <div class="hero-text">
-            <h1>On-Demand Fleet & <span style="color:#e62760;">Logistics</span> Support</h1>
-            <p>Instantly scale your supply chain with our certified heavy transit vehicle drivers, warehouse crew, and cargo specialists.</p>
-            <a href="{{ route('contact') }}" class="hero-btn">Partner With Us</a>
+      <div class="carousel-item" style="background-image: linear-gradient(rgba(25, 25, 25, 0.65), rgba(31, 30, 30, 0.65)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1600&auto=format&fit=crop');">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-8">
+              <div class="hero-text">
+                <h1>On-Demand <span style="color: #e62760;">Manpower &</span> Workforce Support</h1>
+                <p>Instantly scale your supply chain with our certified heavy transit vehicle drivers, warehouse crew, and cargo specialists.</p>
+                <a href="{{ route('contact') }}" class="hero-btn">Partner With Us</a>
+              </div>
+            </div>
           </div>
-        </div></div></div>
+        </div>
       </div>
     </div>
-    <button class="carousel-control-prev" type="button" data-bs-target="#dynamicHeroCarousel" data-bs-slide="prev">
-      <span class="carousel-control-custom-icon" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+    @php
+      $heroChevronPrev = app()->getLocale() === 'ar' ? 'fa-chevron-right' : 'fa-chevron-left';
+      $heroChevronNext = app()->getLocale() === 'ar' ? 'fa-chevron-left' : 'fa-chevron-right';
+    @endphp
+    <button class="carousel-control-prev" type="button" data-bs-target="#dynamicHeroCarousel" data-bs-slide="prev" aria-label="{{ app()->getLocale() === 'ar' ? 'السابق' : 'Previous' }}">
+      <span class="carousel-control-custom-icon" aria-hidden="true"><i class="fa-solid {{ $heroChevronPrev }}"></i></span>
     </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#dynamicHeroCarousel" data-bs-slide="next">
-      <span class="carousel-control-custom-icon" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+    <button class="carousel-control-next" type="button" data-bs-target="#dynamicHeroCarousel" data-bs-slide="next" aria-label="{{ app()->getLocale() === 'ar' ? 'التالي' : 'Next' }}">
+      <span class="carousel-control-custom-icon" aria-hidden="true"><i class="fa-solid {{ $heroChevronNext }}"></i></span>
     </button>
   </div>
 </section>
@@ -61,7 +77,7 @@
     <div class="row align-items-stretch g-4 g-lg-5">
       <div class="col-lg-6">
         <div class="about-img">
-          <img src="{{ asset('img/two-confident-business-man-shaking-hands-meeting-office-success-dealing-greeting-partner-concept_1423-185.avif') }}" alt="About Brightcore">
+          <img src="{{ asset('img/handshake.jpeg') }}" alt="About Brightcore">
         </div>
       </div>
       <div class="col-lg-6">
@@ -127,19 +143,24 @@
     <div class="text-center mb-5">
       <span class="cert-subtitle text-uppercase tracking-wider">{{ __('messages.our_credentials') }}</span>
       <h2 class="fw-bold cert-title mt-2">{{ __('messages.certifications') }}</h2>
+      <p class="text-muted small mt-2 mx-auto" style="max-width: 600px;">
+        Our commitment to excellence is reflected in our portfolio of industry recognitions and international manpower compliance certifications.
+      </p>
     </div>
-    <div class="row g-4 mb-5">
+    <!-- <div class="row g-4 mb-5">
       <div class="col-xl-3 col-md-6 scroll-reveal"><div class="credential-card text-center"><div class="cred-icon-wrap mb-3"><i class="fa-solid fa-award"></i></div><h5 class="fw-bold mb-1">ISO 9001:2015</h5><p class="text-muted small mb-0">Quality Management System</p></div></div>
       <div class="col-xl-3 col-md-6 scroll-reveal delay-1"><div class="credential-card text-center"><div class="cred-icon-wrap mb-3"><i class="fa-solid fa-seedling"></i></div><h5 class="fw-bold mb-1">ISO 14001:2015</h5><p class="text-muted small mb-0">Environmental Management</p></div></div>
       <div class="col-xl-3 col-md-6 scroll-reveal delay-2"><div class="credential-card text-center"><div class="cred-icon-wrap mb-3"><i class="fa-solid fa-helmet-safety"></i></div><h5 class="fw-bold mb-1">ISO 45001:2018</h5><p class="text-muted small mb-0">Occupational Health & Safety</p></div></div>
       <div class="col-xl-3 col-md-6 scroll-reveal delay-3"><div class="credential-card text-center"><div class="cred-icon-wrap mb-3"><i class="fa-solid fa-passport"></i></div><h5 class="fw-bold mb-1">RBA Compliance</h5><p class="text-muted small mb-0">Responsible Business Alliance</p></div></div>
-    </div>
+    </div> -->
     <div class="glass-showcase-container p-4 p-md-5 scroll-reveal">
       <div class="row align-items-center g-4 text-center text-md-start">
         <div class="col-lg-6 text-white">
           <div class="badge bg-info text-dark fw-bold mb-2 px-3 py-2 rounded-pill">Global Standard Vetted</div>
           <h3 class="fw-bold mb-3">100% Compliant Human Resource Infrastructure</h3>
-          <p class="opacity-75 small mb-0">We systematically audit every talent pipeline to meet global ethical sourcing standards.</p>
+          <p class="opacity-75 small mb-0">
+            We systematically audit every talent pipeline to meet global ethical sourcing standards. From background verification to rigorous medical screening, our manpower solutions maximize productivity.
+          </p>
         </div>
         <div class="col-lg-6">
           <div class="hologram-display-box d-flex justify-content-around align-items-center flex-wrap gap-3">
@@ -177,14 +198,20 @@
   </div>
   <div class="logo-slider">
     <div class="logo-track">
-      <div class="logo-item"><img src="{{ asset('img/images.png') }}" alt="Client"></div>
-      <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google"></div>
-      <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft"></div>
-      <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM"></div>
-      <div class="logo-item"><img src="{{ asset('img/images.png') }}" alt="Client"></div>
-      <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google"></div>
-      <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft"></div>
-      <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo1.jpeg') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo2.jpeg') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo3.jpeg') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo4.jpeg') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo5.png') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo1.jpeg') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo2.jpeg') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo3.jpeg') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo4.jpeg') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo5.png') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo1.jpeg') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo2.jpeg') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo3.jpeg') }}" alt="Client"></div>
+      <div class="logo-item"><img src="{{ asset('img/client-logo5.png') }}" alt="Client"></div>
     </div>
   </div>
   <div class="client-btn">
@@ -196,10 +223,10 @@
 <section class="stats py-5 scroll-reveal">
   <div class="container">
     <div class="row g-4">
-      <div class="col-lg-3 col-md-6 text-center"><div class="stat-box"><h2>500+</h2><p>{{ __('messages.projects_completed') }}</p></div></div>
-      <div class="col-lg-3 col-md-6 text-center"><div class="stat-box"><h2>120+</h2><p>{{ __('messages.company_clients') }}</p></div></div>
-      <div class="col-lg-3 col-md-6 text-center"><div class="stat-box"><h2>2500+</h2><p>{{ __('messages.workers_supplied') }}</p></div></div>
-      <div class="col-lg-3 col-md-6 text-center"><div class="stat-box"><h2>10+</h2><p>{{ __('messages.years_experience') }}</p></div></div>
+      <div class="col-lg-3 col-md-6 text-center"><div class="stat-box"><h2>100+</h2><p>{{ __('messages.projects_completed') }}</p></div></div>
+      <div class="col-lg-3 col-md-6 text-center"><div class="stat-box"><h2>100+</h2><p>{{ __('messages.company_clients') }}</p></div></div>
+      <div class="col-lg-3 col-md-6 text-center"><div class="stat-box"><h2>2000+</h2><p>{{ __('messages.workers_supplied') }}</p></div></div>
+      <div class="col-lg-3 col-md-6 text-center"><div class="stat-box"><h2>1+</h2><p>{{ __('messages.years_experience') }}</p></div></div>
     </div>
   </div>
 </section>
@@ -232,6 +259,32 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.scrollY > 50) navbar.classList.add("scrolled");
     else navbar.classList.remove("scrolled");
   });
+
+  // Manually initialize the Bootstrap Carousel to ensure it functions perfectly
+  const heroCarouselEl = document.getElementById('dynamicHeroCarousel');
+  if (heroCarouselEl) {
+    const carouselInstance = new bootstrap.Carousel(heroCarouselEl, {
+      interval: 6000,
+      ride: 'carousel',
+      pause: 'hover'
+    });
+
+    // Add explicit prev/next triggers as a robust fail-safe
+    const prevBtn = heroCarouselEl.querySelector('.carousel-control-prev');
+    const nextBtn = heroCarouselEl.querySelector('.carousel-control-next');
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        carouselInstance.prev();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        carouselInstance.next();
+      });
+    }
+  }
 });
 </script>
 @endpush

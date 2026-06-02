@@ -36,7 +36,7 @@
       <div class="col-lg-6 reveal-slide-right delay-2">
         <div class="hero-visual-container position-relative">
           <div class="main-visual-frame rounded-4 overflow-hidden position-relative shadow-2xl">
-            <img src="{{ asset('img/shutterstock_313944050.jpg') }}" alt="Logistics Center" class="hero-img-zoom">
+            <img src="{{ asset('img/qatar-steel-workers-.jpg.jpeg') }}" alt="Logistics Center" class="hero-img-zoom">
             <div class="card-glass-overlay"></div>
           </div>
           <div class="floating-card card-top-left p-3 rounded-3 shadow-lg d-flex align-items-center gap-3">
@@ -78,7 +78,7 @@
           <div class="expertise-card-tint"></div>
           <div class="expertise-card-body p-4 position-absolute w-100 bottom-0 start-0">
             <div class="expertise-icon-wrapper mb-3 d-flex align-items-center justify-content-center rounded-3 bg-cyan-soft shadow-sm">
-              <i class="fa-solid fa-building text-cyan fs-4"></i>
+              <!-- <i class="fa-solid fa-building text-cyan fs-4"></i> -->
             </div>
             <h3 class="h4 fw-bold text-pure-white mb-0 static-card-title">
               {{ app()->getLocale() == 'ar' ? $item->title_ar : $item->title_en }}

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brightcore.qa</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <!-- <link rel="stylesheet" href="about.css"> -->
+  <link rel="stylesheet" href="project.css">
+
+  <style>
+    
+  </style>
+</head>
+<body>
+
+    <!-- header -->
+
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+
+    <a class="navbar-brand" href="index.html">
+      <img src="img/logo.jpeg" alt="">
+    </a>
+
+    <div class="custom-lang-dropdown" id="languageSwitcher">
+      <button class="lang-toggle-btn" aria-haspopup="true" aria-expanded="false">
+        <i class="fa-solid fa-globe lang-icon"></i>
+        <span class="current-lang-label">English</span>
+        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+      </button>
+
+      <ul class="lang-dropdown-menu">
+        <li>
+          <a href="#" class="lang-menu-item active-language" data-lang="English">
+            <span>English</span>
+            <i class="fa-solid fa-check check-icon"></i>
+          </a>
+        </li>
+        <li class="menu-divider"></li>
+        <li>
+          <a href="#" class="lang-menu-item" data-lang="Arabic" dir="rtl">
+            <span>العربية</span>
+            <i class="fa-solid fa-check check-icon" style="display: none;"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <button 
+      class="navbar-toggler bg-light" 
+      type="button" 
+      data-bs-toggle="collapse" 
+      data-bs-target="#navMenu"
+      aria-expanded="false"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="service.html">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="project.html">Projects</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+          <a href="https://wa.me/8801234567890" class="contact-btn" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i> +974 7049 4524
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+   <!-- hero -->
+
+<header class="portfolio-header reveal-clip-header">
+  <div class="container">
+    <span class="text-uppercase tracking-wider fw-semibold small d-block" style="color: #ffc107;">Excellence In Execution</span>
+    <h1 class="display-5 fw-bold mt-2">Building the Foundations of Tomorrow</h1>
+    <p class="lead mx-auto mt-3 opacity-75" style="max-width: 650px; font-size: 1rem;">
+      Explore our structural enterprise portfolio across commercial, administrative, industrial, and infrastructure frameworks across Qatar.
+    </p>
+  </div>
+</header>
+
+   <!-- all project -->
+
+<section class="py-5 bg-light overflow-hidden">
+  <div class="container py-2">
+    
+    <div class="row mb-5 reveal-fade-up">
+      <div class="col-12 text-center">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="commercial">Construction </button>
+        <button class="filter-btn" data-filter="industrial">Infrastructure & Civil</button>
+        <button class="filter-btn" data-filter="infrastructure">MEP</button>
+        <button class="filter-btn" data-filter="infrastructure">Hospitality</button>
+        <button class="filter-btn" data-filter="infrastructure">Transport & Delivery</button>
+        <button class="filter-btn" data-filter="infrastructure">Equipment Operators</button>
+      </div>
+    </div>
+
+    <div class="row g-4 justify-content-center reveal-stagger-container" id="portfolio-grid">
+      
+      <div class="col-lg-4 col-md-6 portfolio-item reveal-stagger-item" data-category="infrastructure">
+        <div class="project-card">
+          <div class="project-img-wrapper">
+            <span class="badge-status">Ongoing</span>
+            <span class="badge-category">Infrastructure</span>
+            <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=800&q=80" alt="Doha Works">
+          </div>
+          <div class="project-body">
+            <div class="project-location"><i class="fa-solid fa-location-dot me-2"></i>Doha, Qatar</div>
+            <h4 class="project-title">Renovation & Maintenance Works</h4>
+            <p class="project-desc">Comprehensive structural overhaul, asset expansion management, and modern tactical layout optimization for state sites.</p>
+            <!-- <a href="#" class="project-link">View Details <i class="fa-solid fa-arrow-right"></i></a> -->
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 portfolio-item reveal-stagger-item" data-category="commercial">
+        <div class="project-card">
+          <div class="project-img-wrapper">
+            <span class="badge-status">Ongoing</span>
+            <span class="badge-category">Commercial</span>
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Educational Complexes">
+          </div>
+          <div class="project-body">
+            <div class="project-location"><i class="fa-solid fa-location-dot me-2"></i>Multiple Locations</div>
+            <h4 class="project-title">Enterprise Regional Complexes</h4>
+            <p class="project-desc">Design execution and ground-up development of specialized turn-key installations complete with integrated utility networks.</p>
+            <!-- <a href="#" class="project-link">View Details <i class="fa-solid fa-arrow-right"></i></a> -->
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 portfolio-item reveal-stagger-item" data-category="commercial">
+        <div class="project-card">
+          <div class="project-img-wrapper">
+            <span class="badge-status">Ongoing</span>
+            <span class="badge-category">Commercial</span>
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Medical Sciences Facility">
+          </div>
+          <div class="project-body">
+            <div class="project-location"><i class="fa-solid fa-location-dot me-2"></i>Al-Rayyan, Qatar</div>
+            <h4 class="project-title">Medical Science & Research Hub</h4>
+            <p class="project-desc">State-of-the-art engineering plant featuring automated internal environmental climate controls and high-impact structural layout.</p>
+            <!-- <a href="#" class="project-link">View Details <i class="fa-solid fa-arrow-right"></i></a> -->
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 portfolio-item reveal-stagger-item" data-category="commercial">
+        <div class="project-card">
+          <div class="project-img-wrapper">
+            <span class="badge-status">Ongoing</span>
+            <span class="badge-category">Commercial</span>
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="Quran Center">
+          </div>
+          <div class="project-body">
+            <div class="project-location"><i class="fa-solid fa-location-dot me-2"></i>Al-Waab</div>
+            <h4 class="project-title">Moza Bint Mohamed Cultural Complex</h4>
+            <p class="project-desc">An architectural development project adding structural expansion systems, spatial layout modernization, and premium stonemasonry finishes.</p>
+            <!-- <a href="#" class="project-link">View Details <i class="fa-solid fa-arrow-right"></i></a> -->
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 portfolio-item reveal-stagger-item" data-category="commercial">
+        <div class="project-card">
+          <div class="project-img-wrapper">
+            <span class="badge-status">Ongoing</span>
+            <span class="badge-category">Commercial</span>
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80" alt="Admin HQ">
+          </div>
+          <div class="project-body">
+            <div class="project-location"><i class="fa-solid fa-location-dot me-2"></i>Lusail, Qatar</div>
+            <h4 class="project-title">Awqaf Corporate Administrative HQ</h4>
+            <p class="project-desc">Structural construction and technical glassmorphism façade modeling for high-density public governance administration.</p>
+            <!-- <a href="#" class="project-link">View Details <i class="fa-solid fa-arrow-right"></i></a> -->
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 portfolio-item reveal-stagger-item" data-category="industrial">
+        <div class="project-card">
+          <div class="project-img-wrapper">
+            <span class="badge-status">Ongoing</span>
+            <span class="badge-category">Industrial</span>
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Industrial Hub">
+          </div>
+          <div class="project-body">
+            <div class="project-location"><i class="fa-solid fa-location-dot me-2"></i>Mesaieed Industrial Area</div>
+            <h4 class="project-title">Multi-Purpose Logistic Depots</h4>
+            <p class="project-desc">A heavy complex infrastructure solution comprising industrial fabrication plants, warehouses, and structural engineering deployment grids.</p>
+            <!-- <a href="#" class="project-link">View Details <i class="fa-solid fa-arrow-right"></i></a> -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- historical project -->
+
+<section class="py-5 bg-white overflow-hidden">
+  <div class="container py-3">
+    <div class="row align-items-end mb-4">
+      <div class="col-md-8 reveal-slide-left">
+        <h3 class="fw-bold text-dark">Historical Project Archive</h3>
+        <p class="text-muted small mb-md-0">A chronological registry of contract solutions successfully delivered across various municipalities.</p>
+      </div>
+    </div>
+    
+    <div class="table-responsive reveal-fade-up" style="transition-delay: 0.2s;">
+      <table class="archive-table">
+        <thead>
+          <tr>
+            <th>Project Nomenclature</th>
+            <th>Authorized Partner / Client</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="fw-semibold">Awqaf Qatar Workforce Support Services</td>
+            <td>..</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold"> Ashghal Qatar Infrastructure Manpower Supply</td>
+            <td>..</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold">QatarEnergy Industrial Staffing Solutions</td>
+            <td>..</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold">Ras Laffan Gas Skilled Workforce Deployment</td>
+            <td>..</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold">Ministry of Qatar Facility Support Services</td>
+            <td>..</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold">Construction & Civil Labor Supply Project</td>
+            <td>..</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold">Landscaping & Maintenance Workforce Services</td>
+            <td>..</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold">Helper & Mason Deployment Project</td>
+            <td>..</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold">Industrial Cleaning & Facility Management</td>
+            <td>..</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold">Oil & Gas Support Manpower Services</td>
+            <td>..</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+  <!-- cta -->
+
+<section class="py-5 bg-light overflow-hidden">
+  <div class="container">
+    <div class="cta text-center p-5 rounded-4 shadow-sm reveal-fade-up" style="background: var(--primary-maroon); color: #ffffff;">
+      <h2 class="fw-bold mb-3">Launch Your Enterprise Project Framework With Us</h2>
+      <p class="opacity-75 small mb-4 mx-auto" style="max-width: 500px;">Connect directly with our operations team to secure custom-vetted international crews and project management manpower.</p>
+      <a href="contact.html" class="btn btn-light fw-bold px-4 py-2 rounded-pill" style="color: var(--primary-maroon);">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+  <!-- footer -->
+
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <h4>Brightcore.qa</h4>
+        <p>
+          Professional manpower recruitment and staffing solutions
+          for construction, office, industrial and international businesses.
+        </p>
+        <div class="social-icons mt-4">
+          <a href="https://www.facebook.com/share/1Gvw4JqCy2/"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.tiktok.com/@brightcore.group?_r=1&_t=ZS-96bCTpn0CrU"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.instagram.com/brightcoregroup.qa?igsh=cTZhNGI0ejI4Njlr"><i class="fab fa-instagram"></i></a>
+          <!-- <a href="#"><i class="fab fa-twitter"></i></a> -->
+        </div>
+      </div>
+
+      <div class="col-lg-2">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="service.html">Services</a></li>
+          <li><a href="project.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="service.html">Construction Workers</a></li>
+          <li><a href="service.html">Office Staffing</a></li>
+          <li><a href="service.html">Landscaping Staff</a></li>
+          <li><a href="service.html">Factory Workers</a></li>
+          <li><a href="service.html">Hospitality Staff</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h4>Contact Info</h4>
+        <ul>
+          <li>Email: info@manpower.com</li>
+          <li>Phone: +974 7049 4524</li>
+          <li>Phone: +974 6670 8653</li>
+          <li>Location: Bin Dirham Plaza, Floor 4 Office 409
+               Building 113, Street 220, Zone 25
+               B Ring Road, Doha.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 BRIGHTCORE. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    
+    // ==========================================================================
+    // INTERSECTION OBSERVER CORE ASYNC ANIMATION ENGINE MODULE
+    // ==========================================================================
+    const revealTargets = document.querySelectorAll([
+      '.reveal-fade-up', 
+      '.reveal-clip-header', 
+      '.reveal-slide-left', 
+      '.reveal-slide-right',
+      '.reveal-stagger-item'
+    ].join(','));
+
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Drops activation token to swap animation vectors into active layouts via GPU thread
+          entry.target.classList.add('active');
+          // Immediately unobserves target to ensure flawless 60 FPS scrolling performance
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: null,
+      threshold: 0.08, // Fire the instant 8% of the element breaks the viewport border
+      rootMargin: '0px 0px -40px 0px' // Viewport padding modifier offset tracking point
+    });
+
+    revealTargets.forEach(target => scrollObserver.observe(target));
+
+    // ==========================================================================
+    // INTERACTIVE CLIENT-SIDE PORTFOLIO CATEGORIZATION FILTER SETUP
+    // ==========================================================================
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.portfolio-item');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Manage UI active indicator loops safely
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const selectedFilter = button.getAttribute('data-filter');
+
+        galleryItems.forEach(item => {
+          const itemCategory = item.getAttribute('data-category');
+          
+          if (selectedFilter === 'all' || itemCategory === selectedFilter) {
+            item.style.display = 'block';
+            setTimeout(() => {
+              item.style.opacity = '1';
+              item.style.transform = 'scale(1) translateY(0)';
+            }, 15);
+          } else {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.92) translateY(20px)';
+            setTimeout(() => {
+              item.style.display = 'none';
+            }, 400);
+          }
+        });
+      });
+    });
+  });
+
+  window.addEventListener("scroll", function () {
+  const navbar = document.querySelector(".navbar");
+
+  if (window.scrollY > 50) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+});
+</script>
+
+</body>
+</html>
